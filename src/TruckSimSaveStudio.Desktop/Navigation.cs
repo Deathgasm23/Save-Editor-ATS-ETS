@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace TruckSimSaveStudio.Desktop;
 
 /// <summary>A sidebar entry; Index is the position of its page in the content area.</summary>
-public sealed record NavItem(string Label, string Glyph, string Group, int Index)
+public sealed record NavItem(string Label, string Glyph, string Group, int Index, string Hint)
 {
     public override string ToString() => Label; // the name a screen reader says
 }
@@ -33,9 +33,11 @@ public sealed partial class MainViewModel
     ];
 
     private static NavItem Nav(string key, int glyph, string group, int index) =>
-        new(Loc.Get(key), ((char)glyph).ToString(), Loc.Get(group), index);
+        new(Loc.Get(key), ((char)glyph).ToString(), Loc.Get(group), index, Loc.Get("Hint" + key));
 
-    [ObservableProperty] private int _page;
+    public NavItem Header => Navigation.First(n => n.Index == Page);
+
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(Header))] private int _page;
     [ObservableProperty] private bool _sidebarCollapsed = Settings.Current.SidebarCollapsed;
 
     public int ChangeCount => _changes.Count + (_loaded is not null && Current() != _loaded ? 1 : 0);

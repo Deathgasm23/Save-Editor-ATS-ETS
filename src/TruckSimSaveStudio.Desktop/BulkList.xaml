@@ -27,7 +27,6 @@
         </DataTemplate>
     </UserControl.Resources>
     <DockPanel>
-        <TextBlock DockPanel.Dock="Top" Text="{Binding Title}" Style="{StaticResource PageTitle}"/>
         <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Stats}" ItemTemplate="{StaticResource StatChip}"
                       ItemsPanel="{StaticResource Wrap}"/>
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
@@ -37,8 +36,23 @@
                       DisplayMemberPath="Label" AutomationProperties.Name="{d:T Filter}"/>
             <TextBlock DockPanel.Dock="Left" Text="&#xE721;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center"
                        Margin="0,0,8,0" Foreground="{DynamicResource TextSecondary}"/>
-            <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"
-                     ToolTip="{d:T Search}" AutomationProperties.Name="{d:T Search}"/>
+            <Grid Margin="0,0,8,0">
+                <TextBox x:Name="SearchBox" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="{d:T Search}" AutomationProperties.Name="{d:T Search}"/>
+                <TextBlock Text="{d:T Search}" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                           Foreground="{DynamicResource TextMuted}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
         </DockPanel>
         <WrapPanel DockPanel.Dock="Top">
             <Button Content="{d:T SelectAll}" Command="{Binding SelectAllCommand}" Margin="0,0,6,6"/>

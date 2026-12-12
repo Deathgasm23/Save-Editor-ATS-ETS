@@ -9,6 +9,8 @@ public partial class App : Application
     {
         Settings.Current.ApplyLanguage();
         ApplyTheme(Settings.Current.Light);
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((window, _) => TitleBar.Paint((Window)window)));
         base.OnStartup(e);
     }
 
@@ -21,6 +23,8 @@ public partial class App : Application
         var colors = new ResourceDictionary { Source = new Uri($"Themes/{(light ? "Light" : "Dark")}.xaml", UriKind.Relative) };
         foreach (var key in colors.Keys)
             Current.Resources[key] = colors[key];
+        foreach (Window window in Current.Windows)
+            TitleBar.Paint(window);
     }
 
     private void OnError(object sender, DispatcherUnhandledExceptionEventArgs e)

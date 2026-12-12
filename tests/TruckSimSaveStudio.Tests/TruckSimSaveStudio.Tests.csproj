@@ -22,6 +22,7 @@
     <ProjectReference Include="..\..\src\TruckSimSaveStudio.SiiParser\TruckSimSaveStudio.SiiParser.csproj" />
     <ProjectReference Include="..\..\src\TruckSimSaveStudio.SaveEngine\TruckSimSaveStudio.SaveEngine.csproj" />
     <ProjectReference Include="..\..\src\TruckSimSaveStudio.Core\TruckSimSaveStudio.Core.csproj" />
+    <Compile Include="..\..\src\TruckSimSaveStudio.Setup\SetupLogic.cs" Link="SetupLogic.cs" />
   </ItemGroup>
 
 </Project>

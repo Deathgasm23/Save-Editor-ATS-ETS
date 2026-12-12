@@ -256,4 +256,20 @@
   <data name="UpdateLater" xml:space="preserve"><value>Version {0} is available. Save or discard your changes, then check again from Settings.</value></data>
   <data name="Downloading" xml:space="preserve"><value>Downloading the update...</value></data>
   <data name="UntestedGame" xml:space="preserve"><value>{0} {1} is newer than the versions this application was tried with (up to {2}). Edit with care and look for an application update.</value></data>
+  <data name="HintDashboard" xml:space="preserve"><value>What you can do quickly and where you stand now.</value></data>
+  <data name="HintSaveManager" xml:space="preserve"><value>Backups of this save. Restore one if something went wrong.</value></data>
+  <data name="HintQuickActions" xml:space="preserve"><value>Tick what you want and apply everything at once.</value></data>
+  <data name="HintPlayer" xml:space="preserve"><value>Money, experience and skills. Nothing is written until you press Save.</value></data>
+  <data name="HintDrivers" xml:space="preserve"><value>Click a driver for details, or tick several to change them together.</value></data>
+  <data name="HintMapDiscovery" xml:space="preserve"><value>Mark roads, cities and companies as discovered.</value></data>
+  <data name="HintCities" xml:space="preserve"><value>Which cities you have visited.</value></data>
+  <data name="HintGarages" xml:space="preserve"><value>Buy and upgrade garages; click one for its details.</value></data>
+  <data name="HintDealers" xml:space="preserve"><value>Truck dealers you have found.</value></data>
+  <data name="HintAgencies" xml:space="preserve"><value>Recruitment agencies you have found.</value></data>
+  <data name="HintGps" xml:space="preserve"><value>Save a route and load it in another save.</value></data>
+  <data name="HintPosition" xml:space="preserve"><value>Where your truck is, and moving it elsewhere.</value></data>
+  <data name="HintConvoy" xml:space="preserve"><value>The same start and route for everyone in the convoy.</value></data>
+  <data name="HintTrucks" xml:space="preserve"><value>Repair and refuel; click a truck for its details.</value></data>
+  <data name="HintTrailers" xml:space="preserve"><value>Repair trailers, one or many at once.</value></data>
+  <data name="HintSettings" xml:space="preserve"><value>Theme, language and updates.</value></data>
 </root>

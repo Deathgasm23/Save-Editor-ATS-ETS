@@ -27,7 +27,7 @@ dotnet run --project src\TruckSimSaveStudio.Desktop -c Release
 
 ## O versiune nouă
 1. Crește `<Version>` în `src/TruckSimSaveStudio.Desktop/TruckSimSaveStudio.Desktop.csproj`.
-2. Rulează `.\release.ps1` (necesită Inno Setup 6).
+2. Rulează `.\release.ps1` (necesită Inno Setup 6.7 sau mai nou).
 3. Creează pe GitHub o lansare cu eticheta `vX.Y.Z` și atașează cele două fișiere din `dist`, fără să le redenumești.
 
 Aplicațiile instalate o propun la următoarea pornire.

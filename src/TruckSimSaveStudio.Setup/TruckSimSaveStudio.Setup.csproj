@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- .NET Framework 4.8 is part of Windows 10 and 11, so the installer window needs no runtime and adds under 1 MB. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\TruckSimSaveStudio.Desktop\app.ico</ApplicationIcon>
+    <AssemblyTitle>TruckSim Save Studio Setup</AssemblyTitle>
+    <Product>TruckSim Save Studio</Product>
+    <!-- release.ps1 passes these; a test build passes another id and name to stay apart from a real installation. -->
+    <Engine Condition="'$(Engine)' == ''">..\..\dist\engine\engine.exe</Engine>
+    <SetupAppId Condition="'$(SetupAppId)' == ''">7E2B4C1A-9F3D-4B8E-A6C5-2D1F0E9B8A74</SetupAppId>
+    <SetupAppName Condition="'$(SetupAppName)' == ''">TruckSim Save Studio</SetupAppName>
+    <SetupDirName Condition="'$(SetupDirName)' == ''">TruckSimSaveStudio</SetupDirName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Resource Include="..\TruckSimSaveStudio.Desktop\logo.png" Link="logo.png" />
+    <EmbeddedResource Include="$(Engine)" LogicalName="engine.exe" Condition="Exists('$(Engine)')" />
+    <AssemblyMetadata Include="AppId" Value="$(SetupAppId)" />
+    <AssemblyMetadata Include="AppName" Value="$(SetupAppName)" />
+    <AssemblyMetadata Include="DirName" Value="$(SetupDirName)" />
+  </ItemGroup>
+
+</Project>

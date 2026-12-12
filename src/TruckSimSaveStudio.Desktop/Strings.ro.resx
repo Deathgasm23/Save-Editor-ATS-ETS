@@ -256,4 +256,20 @@
   <data name="UpdateLater" xml:space="preserve"><value>Este disponibilă versiunea {0}. Salvează sau renunță la modificări, apoi caută din nou din Setări.</value></data>
   <data name="Downloading" xml:space="preserve"><value>Se descarcă actualizarea...</value></data>
   <data name="UntestedGame" xml:space="preserve"><value>{0} {1} este mai nou decât versiunile cu care a fost probată aplicația (până la {2}). Editează cu grijă și caută o actualizare a aplicației.</value></data>
+  <data name="HintDashboard" xml:space="preserve"><value>Ce poți face rapid și unde ai ajuns.</value></data>
+  <data name="HintSaveManager" xml:space="preserve"><value>Copiile de siguranță ale salvării. Restaurează una dacă ceva n-a ieșit bine.</value></data>
+  <data name="HintQuickActions" xml:space="preserve"><value>Bifează ce vrei și aplică totul dintr-o dată.</value></data>
+  <data name="HintPlayer" xml:space="preserve"><value>Bani, experiență și abilități. Nimic nu se scrie până nu apeși Salvează.</value></data>
+  <data name="HintDrivers" xml:space="preserve"><value>Clic pe un șofer pentru detalii, sau bifează mai mulți ca să-i schimbi odată.</value></data>
+  <data name="HintMapDiscovery" xml:space="preserve"><value>Marchează drumurile, orașele și firmele ca descoperite.</value></data>
+  <data name="HintCities" xml:space="preserve"><value>Ce orașe ai vizitat.</value></data>
+  <data name="HintGarages" xml:space="preserve"><value>Cumpără și extinde garaje; clic pe unul pentru detalii.</value></data>
+  <data name="HintDealers" xml:space="preserve"><value>Reprezentanțele de camioane descoperite.</value></data>
+  <data name="HintAgencies" xml:space="preserve"><value>Agențiile de recrutare descoperite.</value></data>
+  <data name="HintGps" xml:space="preserve"><value>Păstrează un traseu și încarcă-l în altă salvare.</value></data>
+  <data name="HintPosition" xml:space="preserve"><value>Unde e camionul tău și mutarea lui în alt loc.</value></data>
+  <data name="HintConvoy" xml:space="preserve"><value>Același start și traseu pentru toți din convoi.</value></data>
+  <data name="HintTrucks" xml:space="preserve"><value>Repară și alimentează; clic pe un camion pentru detalii.</value></data>
+  <data name="HintTrailers" xml:space="preserve"><value>Repară remorcile, una sau mai multe odată.</value></data>
+  <data name="HintSettings" xml:space="preserve"><value>Temă, limbă și actualizări.</value></data>
 </root>

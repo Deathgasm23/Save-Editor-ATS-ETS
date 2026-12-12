@@ -21,4 +21,10 @@
     <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#92400E"/>
     <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#92400E"/>
     <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#B45309"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#92400E"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#92400E"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#B45309"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="#92400E"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" Color="#92400E"/>
 </ResourceDictionary>
