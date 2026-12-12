@@ -18,6 +18,7 @@ public class UpdateTests
     {
         Assert.Equal(new Version(1, 2, 0), Updates.Newer(Release("v1.2.0", Good, Digest), new Version(1, 1, 0, 0))!.Version);
         Assert.Null(Updates.Newer(Release("v1.2.0", Good, Digest), new Version(1, 2, 0, 0)));
+        Assert.NotNull(Updates.Newer(Release("V1.2.0", Good, Digest), new Version(1, 1)));
         Assert.Throws<InvalidDataException>(() => Updates.Newer(Release("v1.2.0", "https://example.com/x.exe", Digest), new Version(1, 0)));
         Assert.Throws<InvalidDataException>(() => Updates.Newer(Release("v1.2.0", Good, ""), new Version(1, 0)));
     }

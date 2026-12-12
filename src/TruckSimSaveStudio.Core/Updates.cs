@@ -29,7 +29,7 @@ public static class Updates
         using var document = JsonDocument.Parse(json);
         var release = document.RootElement;
         if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean()
-            || ReadVersion(release.GetProperty("tag_name").GetString()?.TrimStart('v')) is not { } version
+            || ReadVersion(release.GetProperty("tag_name").GetString()?.TrimStart('v', 'V')) is not { } version
             || version <= new Version(current.Major, current.Minor, Math.Max(current.Build, 0)))
             return null;
 
