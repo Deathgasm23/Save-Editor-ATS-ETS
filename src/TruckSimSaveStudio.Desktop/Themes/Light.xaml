@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="AppBackground" Color="#F4F6FA"/>
+    <SolidColorBrush x:Key="SidebarBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Elevated" Color="#EDF1F7"/>
+    <SolidColorBrush x:Key="BorderLine" Color="#D5DCE7"/>
+    <SolidColorBrush x:Key="Accent" Color="#B45309"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#92400E"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#475569"/>
+    <SolidColorBrush x:Key="TextMuted" Color="#64748B"/>
+    <SolidColorBrush x:Key="Success" Color="#047857"/>
+    <SolidColorBrush x:Key="Error" Color="#B91C1C"/>
+    <SolidColorBrush x:Key="Info" Color="#1D4ED8"/>
+    <SolidColorBrush x:Key="Warning" Color="#92400E"/>
+    <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#B45309"/>
+    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#B45309"/>
+    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#B45309"/>
+    <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#B45309"/>
+    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#92400E"/>
+    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#92400E"/>
+    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFF"/>
+</ResourceDictionary>

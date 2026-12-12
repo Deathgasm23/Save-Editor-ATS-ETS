@@ -1,0 +1,259 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>TruckSim Save Studio</value></data>
+  <data name="Game" xml:space="preserve"><value>Joc</value></data>
+  <data name="Language" xml:space="preserve"><value>Limbă</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profiluri</value></data>
+  <data name="Saves" xml:space="preserve"><value>Salvări</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Reîmprospătează</value></data>
+  <data name="SteamCloud" xml:space="preserve"><value>Steam Cloud</value></data>
+  <data name="Money" xml:space="preserve"><value>Bani</value></data>
+  <data name="Experience" xml:space="preserve"><value>Experiență (XP)</value></data>
+  <data name="Skills" xml:space="preserve"><value>Abilități</value></data>
+  <data name="Adr" xml:space="preserve"><value>ADR (mărfuri periculoase)</value></data>
+  <data name="LongDistance" xml:space="preserve"><value>Distanță lungă</value></data>
+  <data name="HighValue" xml:space="preserve"><value>Marfă de valoare</value></data>
+  <data name="Fragile" xml:space="preserve"><value>Marfă fragilă</value></data>
+  <data name="Urgent" xml:space="preserve"><value>Livrare urgentă</value></data>
+  <data name="Eco" xml:space="preserve"><value>Condus economic</value></data>
+  <data name="MaxSkills" xml:space="preserve"><value>Toate abilitățile la maximum</value></data>
+  <data name="Save" xml:space="preserve"><value>Salvează modificările</value></data>
+  <data name="Revert" xml:space="preserve"><value>Renunță la modificări</value></data>
+  <data name="Unsaved" xml:space="preserve"><value>Modificări nesalvate</value></data>
+  <data name="Backups" xml:space="preserve"><value>Backup-uri ale salvării</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restaurează selecția</value></data>
+  <data name="Loading" xml:space="preserve"><value>Se încarcă…</value></data>
+  <data name="Loaded" xml:space="preserve"><value>Salvare încărcată.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Salvat. S-a făcut întâi un backup.</value></data>
+  <data name="Restored" xml:space="preserve"><value>Backup restaurat.</value></data>
+  <data name="ChooseSave" xml:space="preserve"><value>Alege un profil și o salvare.</value></data>
+  <data name="CloudReadOnly" xml:space="preserve"><value>Profil Steam Cloud: doar citire. Dezactivează Steam Cloud pentru profil în joc, apoi folosește copia locală.</value></data>
+  <data name="ConfirmSave" xml:space="preserve"><value>Scrii aceste modificări? Întâi se face un backup.
+
+{0}</value></data>
+  <data name="ConfirmRestore" xml:space="preserve"><value>Restaurezi acest backup? Fișierul actual primește întâi un backup.</value></data>
+  <data name="ConfirmClose" xml:space="preserve"><value>Există modificări nesalvate. Închizi oricum?</value></data>
+  <data name="InvalidNumber" xml:space="preserve"><value>Banii și experiența trebuie să fie numere întregi.</value></data>
+  <data name="Error" xml:space="preserve"><value>Eroare: {0}</value></data>
+  <data name="Player" xml:space="preserve"><value>Jucător</value></data>
+  <data name="Cities" xml:space="preserve"><value>Orașe</value></data>
+  <data name="Garages" xml:space="preserve"><value>Garaje</value></data>
+  <data name="Trucks" xml:space="preserve"><value>Camioane</value></data>
+  <data name="Trailers" xml:space="preserve"><value>Remorci</value></data>
+  <data name="City" xml:space="preserve"><value>Oraș</value></data>
+  <data name="Visited" xml:space="preserve"><value>Vizitat</value></data>
+  <data name="Unvisited" xml:space="preserve"><value>Nevizitate</value></data>
+  <data name="Companies" xml:space="preserve"><value>Companii</value></data>
+  <data name="Garage" xml:space="preserve"><value>Garaj</value></data>
+  <data name="Owned" xml:space="preserve"><value>Deținut</value></data>
+  <data name="Unowned" xml:space="preserve"><value>Nedeținute</value></data>
+  <data name="NotMaxed" xml:space="preserve"><value>Neîmbunătățite la maximum</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Locuri</value></data>
+  <data name="Drivers" xml:space="preserve"><value>Șoferi</value></data>
+  <data name="Headquarters" xml:space="preserve"><value>Sediu</value></data>
+  <data name="Manufacturer" xml:space="preserve"><value>Producător</value></data>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Plate" xml:space="preserve"><value>Număr</value></data>
+  <data name="Driver" xml:space="preserve"><value>Șofer</value></data>
+  <data name="Mileage" xml:space="preserve"><value>Kilometraj</value></data>
+  <data name="Fuel" xml:space="preserve"><value>Combustibil</value></data>
+  <data name="Damage" xml:space="preserve"><value>Avarii</value></data>
+  <data name="Wear" xml:space="preserve"><value>Uzură</value></data>
+  <data name="PermanentKm" xml:space="preserve"><value>Uzură permanentă (km)</value></data>
+  <data name="Current" xml:space="preserve"><value>Curent</value></data>
+  <data name="Damaged" xml:space="preserve"><value>Avariate</value></data>
+  <data name="LowFuel" xml:space="preserve"><value>Combustibil puțin</value></data>
+  <data name="All" xml:space="preserve"><value>Toate</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filtru</value></data>
+  <data name="Search" xml:space="preserve"><value>Caută</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Selectează tot</value></data>
+  <data name="SelectFiltered" xml:space="preserve"><value>Selectează filtrate</value></data>
+  <data name="DeselectAll" xml:space="preserve"><value>Deselectează tot</value></data>
+  <data name="Invert" xml:space="preserve"><value>Inversează</value></data>
+  <data name="CheckHighlighted" xml:space="preserve"><value>Bifează rândurile marcate</value></data>
+  <data name="UncheckHighlighted" xml:space="preserve"><value>Debifează rândurile marcate</value></data>
+  <data name="Counter" xml:space="preserve"><value>{0} din {1} selectate</value></data>
+  <data name="Visit" xml:space="preserve"><value>Vizitează</value></data>
+  <data name="Unvisit" xml:space="preserve"><value>Anulează vizitarea</value></data>
+  <data name="Buy" xml:space="preserve"><value>Cumpără</value></data>
+  <data name="Upgrade" xml:space="preserve"><value>Îmbunătățește</value></data>
+  <data name="MaxUpgrade" xml:space="preserve"><value>Îmbunătățește la maximum</value></data>
+  <data name="BuyAndMax" xml:space="preserve"><value>Cumpără și îmbunătățește la maximum</value></data>
+  <data name="SetHeadquarters" xml:space="preserve"><value>Setează ca sediu</value></data>
+  <data name="OneGarage" xml:space="preserve"><value>Selectează exact un garaj.</value></data>
+  <data name="Repair" xml:space="preserve"><value>Repară avariile</value></data>
+  <data name="RemoveWear" xml:space="preserve"><value>Elimină uzura</value></data>
+  <data name="RemovePermanent" xml:space="preserve"><value>Elimină uzura permanentă</value></data>
+  <data name="Refill" xml:space="preserve"><value>Alimentează 100%</value></data>
+  <data name="FullRestore" xml:space="preserve"><value>Restaurare completă</value></data>
+  <data name="NothingSelected" xml:space="preserve"><value>Selectează cel puțin un element.</value></data>
+  <data name="Result" xml:space="preserve"><value>{0}: {1} selectate, {2} modificate, {3} deja așa, {4} sărite. Încă nesalvat.</value></data>
+  <data name="QuickActions" xml:space="preserve"><value>Acțiuni rapide</value></data>
+  <data name="QaVisit" xml:space="preserve"><value>Vizitează toate orașele</value></data>
+  <data name="QaGarages" xml:space="preserve"><value>Cumpără și îmbunătățește toate garajele</value></data>
+  <data name="QaTrucks" xml:space="preserve"><value>Restaurare completă la toate camioanele</value></data>
+  <data name="QaRefuel" xml:space="preserve"><value>Alimentează toate camioanele</value></data>
+  <data name="QaTrailers" xml:space="preserve"><value>Restaurare completă la toate remorcile</value></data>
+  <data name="QaMoney" xml:space="preserve"><value>Setează banii la</value></data>
+  <data name="QaXp" xml:space="preserve"><value>Setează XP la</value></data>
+  <data name="QaApply" xml:space="preserve"><value>Aplică acțiunile bifate</value></data>
+  <data name="QaDone" xml:space="preserve"><value>Acțiuni aplicate. Încă nesalvate.</value></data>
+  <data name="PresetUnlock" xml:space="preserve"><value>Preset: profil deblocat</value></data>
+  <data name="PresetFleet" xml:space="preserve"><value>Preset: întreținere flotă</value></data>
+  <data name="GameNotFound" xml:space="preserve"><value>Folderul jocului {0} n-a fost găsit în Steam.</value></data>
+  <data name="Scanning" xml:space="preserve"><value>Citesc harta din {0}. Poate dura un minut…</value></data>
+  <data name="MapReady" xml:space="preserve"><value>Harta citită: {0:N0} elemente explorabile ({1:g}).</value></data>
+  <data name="ScannerMissing" xml:space="preserve"><value>Scanerul de hartă lipsește de lângă aplicație.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Anulat.</value></data>
+  <data name="QaRoads" xml:space="preserve"><value>Descoperă toate drumurile</value></data>
+<data name="Country" xml:space="preserve"><value>Țară</value></data>
+<data name="CurrentCity" xml:space="preserve"><value>Oraș curent</value></data>
+<data name="HasTruck" xml:space="preserve"><value>Are camion</value></data>
+<data name="WithoutTruck" xml:space="preserve"><value>Fără camion</value></data>
+<data name="WithoutGarage" xml:space="preserve"><value>Fără garaj</value></data>
+<data name="Skill" xml:space="preserve"><value>Abilitate</value></data>
+<data name="AllSkills" xml:space="preserve"><value>Toate abilitățile</value></data>
+<data name="LevelRange" xml:space="preserve"><value>Nivel (0-6)</value></data>
+<data name="ToGarage" xml:space="preserve"><value>În garajul</value></data>
+<data name="ChooseGarage" xml:space="preserve"><value>Alege un garaj cu loc liber.</value></data>
+<data name="ResetSkills" xml:space="preserve"><value>Resetează abilitățile</value></data>
+<data name="SetSkill" xml:space="preserve"><value>Aplică nivelul</value></data>
+<data name="SetExperience" xml:space="preserve"><value>Setează experiența</value></data>
+<data name="MoveDriver" xml:space="preserve"><value>Mută în garaj</value></data>
+<data name="Dealers" xml:space="preserve"><value>Reprezentanțe</value></data>
+<data name="Agencies" xml:space="preserve"><value>Agenții de recrutare</value></data>
+<data name="Discovered" xml:space="preserve"><value>Descoperită</value></data>
+<data name="Undiscovered" xml:space="preserve"><value>Nedescoperită</value></data>
+<data name="Discover" xml:space="preserve"><value>Descoperă</value></data>
+<data name="Undiscover" xml:space="preserve"><value>Anulează descoperirea</value></data>
+<data name="NoItems" xml:space="preserve"><value>Nimic de afișat.</value></data>
+<data name="ScanFirst" xml:space="preserve"><value>Scanează întâi harta jocului (pagina Descoperirea hărții).</value></data>
+<data name="Dashboard" xml:space="preserve"><value>Panou principal</value></data>
+<data name="SaveManager" xml:space="preserve"><value>Salvări și backup</value></data>
+<data name="MapDiscovery" xml:space="preserve"><value>Descoperirea hărții</value></data>
+<data name="Settings" xml:space="preserve"><value>Setări</value></data>
+<data name="NavWorkspace" xml:space="preserve"><value>SPAȚIU DE LUCRU</value></data>
+<data name="NavCompany" xml:space="preserve"><value>JUCĂTOR ȘI FIRMĂ</value></data>
+<data name="NavWorld" xml:space="preserve"><value>LUME ȘI DESCOPERIRE</value></data>
+<data name="NavFleet" xml:space="preserve"><value>FLOTĂ</value></data>
+<data name="NavApplication" xml:space="preserve"><value>APLICAȚIE</value></data>
+<data name="Navigation" xml:space="preserve"><value>Navigare</value></data>
+<data name="ToggleSidebar" xml:space="preserve"><value>Restrânge sau extinde meniul</value></data>
+<data name="Profile" xml:space="preserve"><value>Profil</value></data>
+<data name="Save_" xml:space="preserve"><value>Salvare</value></data>
+<data name="Exploration" xml:space="preserve"><value>Explorarea hărții</value></data>
+<data name="FleetCondition" xml:space="preserve"><value>Starea flotei</value></data>
+<data name="TruckCondition" xml:space="preserve"><value>Starea camioanelor (medie)</value></data>
+<data name="TrailerCondition" xml:space="preserve"><value>Starea remorcilor (medie)</value></data>
+<data name="AverageFuel" xml:space="preserve"><value>Combustibil (medie)</value></data>
+<data name="NeedRefuel" xml:space="preserve"><value>{0} sub 25%</value></data>
+<data name="NeedRepair" xml:space="preserve"><value>Vehicule de reparat</value></data>
+<data name="Roads" xml:space="preserve"><value>Drumuri</value></data>
+<data name="MapItems" xml:space="preserve"><value>Toate elementele hărții</value></data>
+<data name="OfTotal" xml:space="preserve"><value>{0:N0} din {1:N0}</value></data>
+<data name="MaxedCount" xml:space="preserve"><value>{0} cu toate abilitățile</value></data>
+<data name="FullyUpgraded" xml:space="preserve"><value>Extinse complet</value></data>
+<data name="FreeSlots" xml:space="preserve"><value>Locuri libere de camion</value></data>
+<data name="FreeDriverSlots" xml:space="preserve"><value>Locuri libere de șofer</value></data>
+<data name="BackupHelp" xml:space="preserve"><value>Se face un backup înaintea fiecărei salvări. Alege unul ca să-l restaurezi.</value></data>
+<data name="MapHelp" xml:space="preserve"><value>Lista drumurilor, reprezentanțelor și agențiilor se citește din jocul instalat. Progresul afișat este ce conține fișierul de salvare; confirmă-l încărcând salvarea în joc.</value></data>
+<data name="DiscoverEverything" xml:space="preserve"><value>Descoperă tot</value></data>
+<data name="ScanMap" xml:space="preserve"><value>Scanează harta</value></data>
+<data name="RebuildMap" xml:space="preserve"><value>Refă cache-ul hărții</value></data>
+<data name="Cancel" xml:space="preserve"><value>Anulează</value></data>
+<data name="Theme" xml:space="preserve"><value>Temă</value></data>
+<data name="ThemeDark" xml:space="preserve"><value>Întunecată</value></data>
+<data name="ThemeLight" xml:space="preserve"><value>Deschisă</value></data>
+<data name="About" xml:space="preserve"><value>Despre</value></data>
+<data name="AboutText" xml:space="preserve"><value>Editor de salvări pentru Euro Truck Simulator 2 și American Truck Simulator. Scanerul de hartă este un program separat sub GPL v2 (TruckLib). Fără legătură cu SCS Software.</value></data>
+<data name="QaDealers" xml:space="preserve"><value>Descoperă toate reprezentanțele</value></data>
+<data name="QaAgencies" xml:space="preserve"><value>Descoperă toate agențiile</value></data>
+<data name="QaDriverSkills" xml:space="preserve"><value>Abilități maxime pentru șoferii angajați</value></data>
+  <data name="Gps" xml:space="preserve"><value>Trasee GPS</value></data>
+  <data name="GpsHint" xml:space="preserve"><value>Punctele pe care le pui pe harta din joc. Le păstrezi aici, le trimiți ca text sau fișier și le pui în altă salvare.</value></data>
+  <data name="GpsCurrent" xml:space="preserve"><value>Traseul din salvarea încărcată</value></data>
+  <data name="GpsSummary" xml:space="preserve"><value>{0} puncte de traseu, {1} de evitat</value></data>
+  <data name="GpsName" xml:space="preserve"><value>Nume</value></data>
+  <data name="GpsRoute" xml:space="preserve"><value>Traseu</value></data>
+  <data name="GpsCapture" xml:space="preserve"><value>Adaugă în bibliotecă</value></data>
+  <data name="GpsLibrary" xml:space="preserve"><value>Biblioteca de trasee</value></data>
+  <data name="GpsImport" xml:space="preserve"><value>Importă fișier</value></data>
+  <data name="GpsPaste" xml:space="preserve"><value>Lipește</value></data>
+  <data name="GpsExport" xml:space="preserve"><value>Exportă fișier</value></data>
+  <data name="GpsCopy" xml:space="preserve"><value>Copiază</value></data>
+  <data name="GpsDelete" xml:space="preserve"><value>Șterge</value></data>
+  <data name="GpsApply" xml:space="preserve"><value>Pune în această salvare</value></data>
+  <data name="GpsAvoid" xml:space="preserve"><value>Evitat</value></data>
+  <data name="GpsAdded" xml:space="preserve"><value>Adăugat în bibliotecă: {0}</value></data>
+  <data name="GpsDeleted" xml:space="preserve"><value>Șters: {0}</value></data>
+  <data name="GpsApplied" xml:space="preserve"><value>Traseul „{0}” este în salvare. Încă nescris.</value></data>
+  <data name="GpsCopied" xml:space="preserve"><value>Traseu copiat.</value></data>
+  <data name="GpsNoPoints" xml:space="preserve"><value>Salvarea nu are puncte de traseu. Pune câteva pe harta din joc și salvează.</value></data>
+  <data name="GpsWrongGame" xml:space="preserve"><value>Traseul este pentru celălalt joc.</value></data>
+  <data name="ConfirmDeleteRoute" xml:space="preserve"><value>Ștergi traseul „{0}” din bibliotecă? Nu se poate anula.</value></data>
+  <data name="Position" xml:space="preserve"><value>Poziția camionului</value></data>
+  <data name="PositionHint" xml:space="preserve"><value>Păstrează locurile unde a stat camionul și mută-l acolo în altă salvare. Se acceptă doar poziții luate dintr-o salvare. Remorcile vin după camion.</value></data>
+  <data name="PositionCurrent" xml:space="preserve"><value>Camionul din salvarea încărcată</value></data>
+  <data name="PositionNone" xml:space="preserve"><value>Salvarea nu are poziția camionului. Condu puțin și salvează.</value></data>
+  <data name="PositionLibrary" xml:space="preserve"><value>Poziții salvate</value></data>
+  <data name="PositionDefault" xml:space="preserve"><value>Poziție</value></data>
+  <data name="PositionApply" xml:space="preserve"><value>Mută camionul aici</value></data>
+  <data name="PositionApplied" xml:space="preserve"><value>Camionul este la „{0}” în salvare. Încă nescris.</value></data>
+  <data name="PositionCopied" xml:space="preserve"><value>Poziție copiată.</value></data>
+  <data name="PositionWrongGame" xml:space="preserve"><value>Poziția este pentru celălalt joc.</value></data>
+  <data name="ConfirmDeletePosition" xml:space="preserve"><value>Ștergi poziția „{0}”? Nu se poate anula.</value></data>
+  <data name="Convoy" xml:space="preserve"><value>Convoi</value></data>
+  <data name="ConvoyHint" xml:space="preserve"><value>Un fișier cu traseul GPS și poziția de start. Îl trimiți celorlalți; fiecare îl pune în salvarea lui înainte de convoi. Toți trebuie să aibă aceeași hartă, aceleași DLC-uri și moduri de hartă.</value></data>
+  <data name="ConvoyCreate" xml:space="preserve"><value>Creează pachetul din salvarea încărcată</value></data>
+  <data name="ConvoyFromSave" xml:space="preserve"><value>Creează pachetul</value></data>
+  <data name="ConvoyPack" xml:space="preserve"><value>Pachetul curent</value></data>
+  <data name="ConvoyEmpty" xml:space="preserve"><value>Niciun pachet. Creează unul sau importă-l pe cel primit.</value></data>
+  <data name="ConvoyNoRoute" xml:space="preserve"><value>Fără traseu GPS</value></data>
+  <data name="ConvoyNoStart" xml:space="preserve"><value>Fără poziție de start</value></data>
+  <data name="ConvoyStart" xml:space="preserve"><value>Start</value></data>
+  <data name="ConvoyReady" xml:space="preserve"><value>Pachet pregătit: {0}</value></data>
+  <data name="ConvoyCopied" xml:space="preserve"><value>Pachet copiat.</value></data>
+  <data name="ConvoyWrongGame" xml:space="preserve"><value>Pachetul este pentru celălalt joc.</value></data>
+  <data name="ConvoyApplied" xml:space="preserve"><value>Pachetul „{0}” este în salvare. Încă nescris.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continuă</value></data>
+  <data name="CloseAnyway" xml:space="preserve"><value>Închide oricum</value></data>
+  <data name="Close" xml:space="preserve"><value>Închide</value></data>
+  <data name="ReviewTitle" xml:space="preserve"><value>Verifică modificările</value></data>
+  <data name="ReviewText" xml:space="preserve"><value>Asta se va scrie. Înainte se face backup.</value></data>
+  <data name="StartTitle" xml:space="preserve"><value>Alege un profil</value></data>
+  <data name="StartText" xml:space="preserve"><value>Se deschide cea mai nouă salvare a profilului. Poți alege alta în bara de sus.</value></data>
+  <data name="ProfileDetails" xml:space="preserve"><value>{0} salvări · ultima la {1:g}</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Nicio salvare</value></data>
+  <data name="Frequent" xml:space="preserve"><value>Ce vrei să faci?</value></data>
+  <data name="Overview" xml:space="preserve"><value>Situația actuală</value></data>
+  <data name="ActRepair" xml:space="preserve"><value>Repară și alimentează</value></data>
+  <data name="ActRepairText" xml:space="preserve"><value>Toate camioanele, ca noi.</value></data>
+  <data name="ActTrailers" xml:space="preserve"><value>Repară remorcile</value></data>
+  <data name="ActTrailersText" xml:space="preserve"><value>Avariile și uzura tuturor remorcilor.</value></data>
+  <data name="ActDiscoverText" xml:space="preserve"><value>Drumuri, orașe, reprezentanțe și agenții.</value></data>
+  <data name="ActGarages" xml:space="preserve"><value>Cumpără toate garajele</value></data>
+  <data name="ActGaragesText" xml:space="preserve"><value>Cumpărate și extinse la maximum.</value></data>
+  <data name="ActMoney" xml:space="preserve"><value>Bani și experiență</value></data>
+  <data name="ActMoneyText" xml:space="preserve"><value>Le schimbi, împreună cu abilitățile.</value></data>
+  <data name="ActConvoyText" xml:space="preserve"><value>Același start și traseu pentru prieteni.</value></data>
+  <data name="AsCards" xml:space="preserve"><value>Afișează ca și carduri</value></data>
+  <data name="Maxed" xml:space="preserve"><value>Toate abilitățile</value></data>
+  <data name="Condition" xml:space="preserve"><value>Stare</value></data>
+  <data name="GarageUse" xml:space="preserve"><value>Camioane: {0} · Șoferi: {1} · Remorci: {2}</value></data>
+  <data name="GarageNotOwned" xml:space="preserve"><value>Nedeținut</value></data>
+  <data name="DamagedTag" xml:space="preserve"><value>Avariat</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Caută actualizări</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Ai ultima versiune.</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Este disponibilă versiunea {0}</value></data>
+  <data name="UpdateText" xml:space="preserve"><value>Se descarcă {0} MB. Aplicația se închide, o instalează și se redeschide.</value></data>
+  <data name="UpdatePortable" xml:space="preserve"><value>Aceasta este copia portabilă, care nu se actualizează singură. Descarcă versiunea nouă de pe pagina de lansări.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Actualizează acum</value></data>
+  <data name="OpenPage" xml:space="preserve"><value>Deschide pagina</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Este disponibilă versiunea {0}. Salvează sau renunță la modificări, apoi caută din nou din Setări.</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Se descarcă actualizarea...</value></data>
+  <data name="UntestedGame" xml:space="preserve"><value>{0} {1} este mai nou decât versiunile cu care a fost probată aplicația (până la {2}). Editează cu grijă și caută o actualizare a aplicației.</value></data>
+</root>

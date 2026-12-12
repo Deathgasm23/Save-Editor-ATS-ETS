@@ -1,0 +1,117 @@
+using TruckSimSaveStudio.SiiParser;
+
+namespace TruckSimSaveStudio.Core;
+
+/// <summary>Skill levels as the save stores them. ADR is one bit per class.</summary>
+public sealed record DriverSkills(int Adr, int LongDistance, int HighValue, int Fragile, int Urgent, int Eco)
+{
+    public static readonly DriverSkills Max = new(PlayerData.MaxAdr, PlayerData.MaxSkill, PlayerData.MaxSkill,
+        PlayerData.MaxSkill, PlayerData.MaxSkill, PlayerData.MaxSkill);
+
+    public static readonly DriverSkills None = new(0, 0, 0, 0, 0, 0);
+}
+
+public sealed record Driver(
+    string Id, DriverSkills Skills, uint Experience, string Garage, int Slot, string CurrentCity, bool HasTruck)
+{
+    public bool Maxed => Skills == DriverSkills.Max;
+}
+
+/// <summary>The hired AI drivers. The player is listed in the same array but has no skills here.</summary>
+public static class Drivers
+{
+    private static readonly string[] SkillFields = ["adr", "long_dist", "heavy", "fragile", "urgent", "mechanical"];
+
+    public static IReadOnlyList<Driver> Hired(SiiDocument document)
+    {
+        var garages = document.Units.Where(u => u.Type == "garage").ToList();
+        return
+        [
+            .. document.Single("player").ArrayOrEmpty("drivers")
+                .Select(document.Find)
+                .Where(u => u?.Type == "driver_ai")
+                .Select(u => Describe(u!, garages))
+        ];
+    }
+
+    public static BulkResult SetSkills(SiiDocument document, IEnumerable<string> ids, DriverSkills skills)
+    {
+        int[] values = [skills.Adr, skills.LongDistance, skills.HighValue, skills.Fragile, skills.Urgent, skills.Eco];
+        if (values[0] is < 0 or > PlayerData.MaxAdr || values.Skip(1).Any(v => v is < 0 or > PlayerData.MaxSkill))
+            throw new ArgumentOutOfRangeException(nameof(skills));
+        return BulkResult.Apply(ids, id =>
+        {
+            var driver = Unit(document, id);
+            var changed = false;
+            for (var i = 0; i < SkillFields.Length; i++)
+                changed |= driver.Change(SkillFields[i], values[i].ToString());
+            return changed;
+        });
+    }
+
+    public static BulkResult SetExperience(SiiDocument document, IEnumerable<string> ids, uint experience)
+    {
+        if (experience > PlayerData.MaxExperience)
+            throw new ArgumentOutOfRangeException(nameof(experience));
+        return BulkResult.Apply(ids, id => Unit(document, id).Change("experience_points", experience.ToString()));
+    }
+
+    /// <summary>
+    /// Moves a driver to a free slot of an owned garage. Trucks stay where they are: a slot's truck belongs to the slot.
+    /// Returns false if already there and null if the garage is not owned or full.
+    /// </summary>
+    public static bool? Move(SiiDocument document, string driverId, string garageId)
+    {
+        var driver = Unit(document, driverId);
+        var target = document.Find(garageId) is { Type: "garage" } g
+            ? g
+            : throw new InvalidDataException($"Garage '{garageId}' is not in the save.");
+        var to = target.GetArray("drivers").ToList();
+        if (to.Contains(driverId))
+            return false;
+        var free = to.IndexOf("null");
+        if (free < 0)
+            return null;
+
+        foreach (var garage in document.Units.Where(u => u.Type == "garage"))
+        {
+            var from = garage.ArrayOrEmpty("drivers").ToList();
+            var at = from.IndexOf(driverId);
+            if (at < 0)
+                continue;
+            from[at] = "null";
+            garage.SetArray("drivers", from);
+        }
+        to[free] = driverId;
+        target.SetArray("drivers", to);
+        driver.Change("hometown", garageId["garage.".Length..]);
+        return true;
+    }
+
+    private static Driver Describe(SiiUnit unit, List<SiiUnit> garages)
+    {
+        var garage = "";
+        var slot = -1;
+        var hasTruck = false;
+        foreach (var g in garages)
+        {
+            var at = g.ArrayOrEmpty("drivers").ToList().IndexOf(unit.Id);
+            if (at < 0)
+                continue;
+            garage = g.Id["garage.".Length..];
+            slot = at;
+            var trucks = g.ArrayOrEmpty("vehicles");
+            hasTruck = at < trucks.Count && trucks[at] != "null";
+            break;
+        }
+        int Number(string key) => int.Parse(unit.Get(key) ?? "0");
+        return new Driver(unit.Id,
+            new DriverSkills(Number("adr"), Number("long_dist"), Number("heavy"), Number("fragile"), Number("urgent"), Number("mechanical")),
+            uint.Parse(unit.Get("experience_points") ?? "0"), garage, slot, unit.Get("current_city")?.Trim('"') ?? "", hasTruck);
+    }
+
+    private static SiiUnit Unit(SiiDocument document, string id) =>
+        document.Find(id) is { Type: "driver_ai" } driver
+            ? driver
+            : throw new InvalidDataException($"Driver '{id}' is not in the save.");
+}

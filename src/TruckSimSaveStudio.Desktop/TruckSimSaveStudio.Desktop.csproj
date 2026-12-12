@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\TruckSimSaveStudio.Core\TruckSimSaveStudio.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <Version>1.1.0</Version>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="logo.png" />
+  </ItemGroup>
+
+  <!-- The scanner is GPL (TruckLib): it ships as its own program and is never linked into the editor. -->
+  <ItemGroup>
+    <ProjectReference Include="..\TruckSimSaveStudio.MapScanner\TruckSimSaveStudio.MapScanner.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="CopyScanner" AfterTargets="Build">
+    <ItemGroup>
+      <Scanner Include="..\TruckSimSaveStudio.MapScanner\bin\$(Configuration)\net10.0\**\*" Exclude="..\TruckSimSaveStudio.MapScanner\bin\$(Configuration)\net10.0\win-*\**" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Scanner)" DestinationFiles="@(Scanner->'$(OutDir)scanner\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

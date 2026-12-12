@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TruckSimSaveStudio.Core/TruckSimSaveStudio.Core.csproj" />
+    <Project Path="src/TruckSimSaveStudio.Desktop/TruckSimSaveStudio.Desktop.csproj" />
+    <Project Path="src/TruckSimSaveStudio.MapScanner/TruckSimSaveStudio.MapScanner.csproj" />
+    <Project Path="src/TruckSimSaveStudio.SaveEngine/TruckSimSaveStudio.SaveEngine.csproj" />
+    <Project Path="src/TruckSimSaveStudio.SiiParser/TruckSimSaveStudio.SiiParser.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TruckSimSaveStudio.Tests/TruckSimSaveStudio.Tests.csproj" />
+  </Folder>
+</Solution>

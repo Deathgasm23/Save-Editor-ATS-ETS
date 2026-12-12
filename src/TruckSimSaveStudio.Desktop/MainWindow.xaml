@@ -1,0 +1,567 @@
+<Window x:Class="TruckSimSaveStudio.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="clr-namespace:TruckSimSaveStudio.Desktop"
+        Title="{Binding WindowTitle}" Width="1400" Height="860" MinWidth="1000" MinHeight="600"
+        WindowStartupLocation="CenterScreen" FontFamily="{StaticResource UiFont}" FontSize="13"
+        Background="{DynamicResource AppBackground}" UseLayoutRounding="True">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible"/>
+        <d:PageIs x:Key="PageIs"/>
+        <d:HiddenWhenTrue x:Key="Hidden"/>
+        <d:HasText x:Key="HasText"/>
+        <Style x:Key="NavText" TargetType="FrameworkElement">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DataContext.SidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource BorderLine}" BorderThickness="0,0,1,0">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Width" Value="232"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding SidebarCollapsed}" Value="True">
+                            <Setter Property="Width" Value="64"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="12,12,12,4">
+                    <Button DockPanel.Dock="Left" Command="{Binding ToggleSidebarCommand}" ToolTip="{d:T ToggleSidebar}"
+                            AutomationProperties.Name="{d:T ToggleSidebar}" Padding="10,8">
+                        <TextBlock Text="&#xE700;" FontFamily="{StaticResource IconFont}"/>
+                    </Button>
+                    <StackPanel Orientation="Horizontal" Margin="10,0,0,0" Style="{StaticResource NavText}">
+                        <Image Source="logo.png" Width="32" Height="32"/>
+                        <TextBlock Text="Save Studio" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0,0,0"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                    </StackPanel>
+                </DockPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="{Binding Version, StringFormat=v{0}}" Style="{StaticResource Secondary}"
+                           Margin="16,6,8,10"/>
+                <ListBox x:Name="Nav" Background="Transparent" BorderThickness="0" SelectedValue="{Binding Page}"
+                         SelectedValuePath="Index" AutomationProperties.Name="{d:T Navigation}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Background="Transparent" ToolTip="{Binding Label}">
+                                <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource IconFont}" FontSize="16" Width="24"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding Label}" Margin="8,0,0,0" Style="{StaticResource NavText}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.ContainerStyle>
+                                <Style TargetType="GroupItem">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="GroupItem">
+                                                <StackPanel>
+                                                    <ToggleButton x:Name="Header" IsChecked="True" Cursor="Hand" Margin="0,10,0,2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                                  AutomationProperties.Name="{Binding Name}">
+                                                        <ToggleButton.Template>
+                                                            <ControlTemplate TargetType="ToggleButton">
+                                                                <Border x:Name="Face" Background="Transparent" Padding="8,4" CornerRadius="6"
+                                                                        BorderThickness="1" BorderBrush="Transparent">
+                                                                    <DockPanel>
+                                                                        <TextBlock x:Name="Arrow" DockPanel.Dock="Right" Text="&#xE70E;" FontSize="10"
+                                                                                   FontFamily="{StaticResource IconFont}"
+                                                                                   Foreground="{DynamicResource TextMuted}"/>
+                                                                        <ContentPresenter/>
+                                                                    </DockPanel>
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsChecked" Value="False">
+                                                                        <Setter TargetName="Arrow" Property="Text" Value="&#xE70D;"/>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter TargetName="Face" Property="Background" Value="{DynamicResource Elevated}"/>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                        <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </ToggleButton.Template>
+                                                        <TextBlock Text="{Binding Name}" FontSize="11" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource TextMuted}"/>
+                                                    </ToggleButton>
+                                                    <ItemsPresenter x:Name="Items"/>
+                                                </StackPanel>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger SourceName="Header" Property="IsChecked" Value="False">
+                                                        <Setter TargetName="Items" Property="Visibility" Value="Collapsed"/>
+                                                    </Trigger>
+                                                    <!-- The narrow sidebar shows every icon and no headings. -->
+                                                    <DataTrigger Binding="{Binding DataContext.SidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                                        <Setter TargetName="Header" Property="Visibility" Value="Collapsed"/>
+                                                        <Setter TargetName="Items" Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </GroupStyle.ContainerStyle>
+                        </GroupStyle>
+                    </ListBox.GroupStyle>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <DockPanel Grid.Column="1">
+            <!-- Workspace bar: what is open and whether it was saved. -->
+            <Border DockPanel.Dock="Top" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource BorderLine}"
+                    BorderThickness="0,0,0,1" Padding="16,10">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Border VerticalAlignment="Center" CornerRadius="8" Padding="10,4" Margin="0,0,10,0"
+                                BorderThickness="1" BorderBrush="{DynamicResource Warning}"
+                                Visibility="{Binding IsDirty, Converter={StaticResource Visible}}">
+                            <TextBlock Foreground="{DynamicResource Warning}">
+                                <Run Text="{d:T Unsaved}"/> <Run Text="{Binding ChangeCount, Mode=OneWay}"/>
+                            </TextBlock>
+                        </Border>
+                        <Button Content="{d:T Revert}" Command="{Binding RevertCommand}" Margin="0,0,8,0"/>
+                        <Button Content="{d:T Save}" Command="{Binding SaveCommand}" Style="{StaticResource Primary}"/>
+                    </StackPanel>
+                    <WrapPanel IsEnabled="{Binding CanSelect}">
+                        <ComboBox ItemsSource="{Binding Games}" SelectedItem="{Binding SelectedGame}" Width="210" Margin="0,0,8,0"
+                                  AutomationProperties.Name="{d:T Game}"/>
+                        <ComboBox ItemsSource="{Binding ProfileList}" SelectedItem="{Binding SelectedProfile}" Width="170" Margin="0,0,8,0"
+                                  AutomationProperties.Name="{d:T Profile}" ToolTip="{d:T Profile}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Name}"/>
+                                        <TextBlock Text="&#xE753;" FontFamily="{StaticResource IconFont}" Margin="8,0,0,0"
+                                                   ToolTip="{d:T SteamCloud}"
+                                                   Visibility="{Binding IsSteamCloud, Converter={StaticResource Visible}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <ComboBox ItemsSource="{Binding SaveList}" SelectedItem="{Binding SelectedSave}" DisplayMemberPath="Name"
+                                  Width="200" Margin="0,0,8,0" AutomationProperties.Name="{d:T Save_}" ToolTip="{d:T Save_}"/>
+                        <Button Command="{Binding RefreshCommand}" ToolTip="{d:T Refresh}" AutomationProperties.Name="{d:T Refresh}" Padding="10,8">
+                            <TextBlock Text="&#xE72C;" FontFamily="{StaticResource IconFont}"/>
+                        </Button>
+                    </WrapPanel>
+                </DockPanel>
+            </Border>
+
+            <Border DockPanel.Dock="Bottom" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource BorderLine}"
+                    BorderThickness="0,1,0,0" Padding="16,7">
+                <DockPanel>
+                    <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="160" Height="4" Margin="12,0,0,0"
+                                 Visibility="{Binding IsBusy, Converter={StaticResource Visible}}" AutomationProperties.Name="{d:T Loading}"/>
+                    <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Style="{StaticResource Secondary}"/>
+                </DockPanel>
+            </Border>
+
+            <Border DockPanel.Dock="Top" Margin="20,12,20,0" Style="{StaticResource Card}" Padding="12,8"
+                    Visibility="{Binding IsCloud, Converter={StaticResource Visible}}">
+                <TextBlock Text="{d:T CloudReadOnly}" TextWrapping="Wrap" Foreground="{DynamicResource Warning}"/>
+            </Border>
+
+            <Border DockPanel.Dock="Top" Margin="20,12,20,0" Style="{StaticResource Card}" Padding="12,8">
+                <Border.Visibility>
+                    <Binding Path="GameWarning" Converter="{StaticResource HasText}"/>
+                </Border.Visibility>
+                <TextBlock Text="{Binding GameWarning}" TextWrapping="Wrap" Foreground="{DynamicResource Warning}"/>
+            </Border>
+
+            <Grid x:Name="PageArea" Margin="20,16,20,12">
+
+                <!-- 0 Dashboard -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=0}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{d:T Dashboard}" Style="{StaticResource PageTitle}"/>
+
+                            <!-- Nothing open yet: choose a profile. -->
+                            <StackPanel Visibility="{Binding HasSave, Converter={StaticResource Hidden}}">
+                                <TextBlock Text="{d:T StartTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{d:T StartText}" Style="{StaticResource Secondary}" Margin="0,0,0,12"/>
+                                <ItemsControl ItemsSource="{Binding ProfileCards}" ItemsPanel="{StaticResource Wrap}" IsTabStop="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource Tile}" CommandParameter="{Binding}" AutomationProperties.Name="{Binding}"
+                                                    Command="{Binding DataContext.OpenProfileCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                                                <StackPanel>
+                                                    <TextBlock Text="&#xE77B;" FontFamily="{StaticResource IconFont}" FontSize="22"
+                                                               Foreground="{DynamicResource Accent}"/>
+                                                    <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" Margin="0,8,0,0"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Game}" Style="{StaticResource Secondary}"/>
+                                                    <TextBlock Text="{Binding Details}" Style="{StaticResource Secondary}" Margin="0,6,0,0"/>
+                                                    <TextBlock Text="{d:T SteamCloud}" Style="{StaticResource Secondary}"
+                                                               Foreground="{DynamicResource Warning}"
+                                                               Visibility="{Binding Cloud, Converter={StaticResource Visible}}"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <StackPanel Visibility="{Binding HasSave, Converter={StaticResource Visible}}">
+                                <TextBlock Text="{d:T Frequent}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
+                                <WrapPanel IsEnabled="{Binding CanEdit}">
+                                    <Button Style="{StaticResource Tile}" Command="{Binding RunOneCommand}" CommandParameter="QaTrucks" AutomationProperties.Name="{d:T ActRepair}">
+                                        <ContentControl Content="&#xE90F;" Tag="{d:T ActRepair}" Uid="{d:T ActRepairText}" Template="{StaticResource TileBody}"/>
+                                    </Button>
+                                    <Button Style="{StaticResource Tile}" Command="{Binding RunOneCommand}" CommandParameter="QaTrailers" AutomationProperties.Name="{d:T ActTrailers}">
+                                        <ContentControl Content="&#xE7B8;" Tag="{d:T ActTrailers}" Uid="{d:T ActTrailersText}" Template="{StaticResource TileBody}"/>
+                                    </Button>
+                                    <Button Style="{StaticResource Tile}" Command="{Binding DiscoverEverythingCommand}" AutomationProperties.Name="{d:T DiscoverEverything}">
+                                        <ContentControl Content="&#xE909;" Tag="{d:T DiscoverEverything}" Uid="{d:T ActDiscoverText}" Template="{StaticResource TileBody}"/>
+                                    </Button>
+                                    <Button Style="{StaticResource Tile}" Command="{Binding RunOneCommand}" CommandParameter="QaGarages" AutomationProperties.Name="{d:T ActGarages}">
+                                        <ContentControl Content="&#xEC08;" Tag="{d:T ActGarages}" Uid="{d:T ActGaragesText}" Template="{StaticResource TileBody}"/>
+                                    </Button>
+                                    <Button Style="{StaticResource Tile}" Command="{Binding GoToCommand}" CommandParameter="3" AutomationProperties.Name="{d:T ActMoney}">
+                                        <ContentControl Content="&#xE8C7;" Tag="{d:T ActMoney}" Uid="{d:T ActMoneyText}" Template="{StaticResource TileBody}"/>
+                                    </Button>
+                                    <Button Style="{StaticResource Tile}" Command="{Binding GoToCommand}" CommandParameter="15" AutomationProperties.Name="{d:T Convoy}">
+                                        <ContentControl Content="&#xE902;" Tag="{d:T Convoy}" Uid="{d:T ActConvoyText}" Template="{StaticResource TileBody}"/>
+                                    </Button>
+                                </WrapPanel>
+                                <TextBlock Text="{d:T Overview}" Style="{StaticResource SectionTitle}"/>
+                                <ItemsControl ItemsSource="{Binding Overview}" ItemTemplate="{StaticResource StatCard}" ItemsPanel="{StaticResource Wrap}"/>
+                                <TextBlock Text="{d:T Exploration}" Style="{StaticResource SectionTitle}"/>
+                                <ItemsControl ItemsSource="{Binding Exploration}" ItemTemplate="{StaticResource StatCard}" ItemsPanel="{StaticResource Wrap}"/>
+                                <TextBlock Text="{d:T FleetCondition}" Style="{StaticResource SectionTitle}"/>
+                                <ItemsControl ItemsSource="{Binding FleetCondition}" ItemTemplate="{StaticResource StatCard}" ItemsPanel="{StaticResource Wrap}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 1 Save manager -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=1}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="{d:T SaveManager}" Style="{StaticResource PageTitle}"/>
+                        <TextBlock DockPanel.Dock="Top" Text="{d:T BackupHelp}" Style="{StaticResource Secondary}" Margin="0,0,0,8"/>
+                        <Button DockPanel.Dock="Bottom" Content="{d:T Restore}" Command="{Binding RestoreCommand}" HorizontalAlignment="Left"
+                                Margin="0,10,0,0"/>
+                        <ListBox ItemsSource="{Binding BackupList}" SelectedItem="{Binding SelectedBackup}" DisplayMemberPath="Label"
+                                 AutomationProperties.Name="{d:T Backups}" Background="{DynamicResource Surface}"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- 2 Quick actions -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=2}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel IsEnabled="{Binding CanEdit}">
+                            <TextBlock Text="{d:T QuickActions}" Style="{StaticResource PageTitle}"/>
+                            <WrapPanel>
+                                <Button Content="{d:T SelectAll}" Command="{Binding CheckQuickCommand}" CommandParameter="*" Margin="0,0,6,6"/>
+                                <Button Content="{d:T DeselectAll}" Command="{Binding CheckQuickCommand}" CommandParameter="" Margin="0,0,6,6"/>
+                                <Button Content="{d:T PresetUnlock}" Command="{Binding CheckQuickCommand}"
+                                        CommandParameter="QaRoads,QaVisit,QaDealers,QaAgencies,QaGarages,MaxSkills" Margin="0,0,6,6"/>
+                                <Button Content="{d:T PresetFleet}" Command="{Binding CheckQuickCommand}"
+                                        CommandParameter="QaTrucks,QaTrailers" Margin="0,0,6,6"/>
+                            </WrapPanel>
+                            <Border Style="{StaticResource Card}" Margin="0,8,0,0">
+                                <StackPanel>
+                                    <ItemsControl ItemsSource="{Binding QuickActions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <WrapPanel Margin="0,10,0,0">
+                                        <TextBlock Text="{d:T QaMoney}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox Text="{Binding QuickMoney, UpdateSourceTrigger=PropertyChanged}" Width="160"
+                                                 AutomationProperties.Name="{d:T QaMoney}"/>
+                                        <TextBlock Text="{d:T QaXp}" VerticalAlignment="Center" Margin="18,0,8,0"/>
+                                        <TextBox Text="{Binding QuickXp, UpdateSourceTrigger=PropertyChanged}" Width="160"
+                                                 AutomationProperties.Name="{d:T QaXp}"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                            <Button Content="{d:T QaApply}" Command="{Binding ApplyQuickCommand}" Style="{StaticResource Primary}"
+                                    HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                            <TextBlock Text="{Binding QuickReport}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 3 Player -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=3}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{d:T Player}" Style="{StaticResource PageTitle}"/>
+                            <WrapPanel IsEnabled="{Binding CanEdit}">
+                                <Border Style="{StaticResource Card}" Width="380" Margin="0,0,12,12">
+                                    <StackPanel>
+                                        <TextBlock Text="{d:T Money}" Style="{StaticResource Secondary}"/>
+                                        <TextBox Text="{Binding Money, UpdateSourceTrigger=PropertyChanged}" FontSize="24" Margin="0,4,0,0"
+                                                 AutomationProperties.Name="{d:T Money}"/>
+                                        <ItemsControl ItemsSource="{Binding MoneyPresets}" Margin="0,8,0,0" ItemsPanel="{StaticResource Wrap}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Margin="0,0,6,6" CommandParameter="{Binding}"
+                                                            Command="{Binding DataContext.SetMoneyCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                                                        <TextBlock Text="{Binding StringFormat={}{0:N0}}"/>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="{d:T Experience}" Style="{StaticResource Secondary}" Margin="0,10,0,0"/>
+                                        <TextBox Text="{Binding Experience, UpdateSourceTrigger=PropertyChanged}" FontSize="24" Margin="0,4,0,0"
+                                                 AutomationProperties.Name="{d:T Experience}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Card}" Width="380" Margin="0,0,12,12">
+                                    <StackPanel>
+                                        <TextBlock Text="{d:T Skills}" FontSize="15" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{d:T Adr}" Style="{StaticResource Secondary}" Margin="0,8,0,0"/>
+                                        <ItemsControl ItemsSource="{Binding AdrClasses}" ItemsPanel="{StaticResource Wrap}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox Content="{Binding Label}" IsChecked="{Binding IsOn}" MinWidth="55"/>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <ItemsControl ItemsSource="{Binding Skills}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <DockPanel Margin="0,6,0,0">
+                                                        <ComboBox DockPanel.Dock="Right" Width="90" SelectedItem="{Binding Level}"
+                                                                  ItemsSource="{Binding DataContext.Levels, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                  AutomationProperties.Name="{Binding Label}"/>
+                                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center"/>
+                                                    </DockPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <Button Content="{d:T MaxSkills}" Command="{Binding MaxSkillsCommand}" Margin="0,12,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 4 Drivers -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=4}"><d:BulkList DataContext="{Binding Pages[4]}"/></Border>
+
+                <!-- 5 Map discovery -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=5}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{d:T MapDiscovery}" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="{d:T MapHelp}" Style="{StaticResource Secondary}"/>
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button Content="{d:T DiscoverEverything}" Style="{StaticResource Primary}" Margin="0,0,8,8"
+                                        Command="{Binding DiscoverEverythingCommand}" IsEnabled="{Binding CanEdit}"/>
+                                <Button Content="{d:T ScanMap}" Command="{Binding ScanMapCommand}" Margin="0,0,8,8"/>
+                                <Button Content="{d:T RebuildMap}" Command="{Binding RebuildMapCommand}" Margin="0,0,8,8"/>
+                                <Button Content="{d:T Cancel}" Command="{Binding ScanMapCancelCommand}" Margin="0,0,8,8"
+                                        Visibility="{Binding ScanMapCommand.IsRunning, Converter={StaticResource Visible}}"/>
+                                <Button Content="{d:T Cancel}" Command="{Binding RebuildMapCancelCommand}" Margin="0,0,8,8"
+                                        Visibility="{Binding RebuildMapCommand.IsRunning, Converter={StaticResource Visible}}"/>
+                            </WrapPanel>
+                            <ProgressBar IsIndeterminate="True" Height="6" Margin="0,0,0,8"
+                                         Visibility="{Binding IsScanning, Converter={StaticResource Visible}}"
+                                         AutomationProperties.Name="{d:T ScanMap}"/>
+                            <TextBlock Text="{Binding MapStatus}" Style="{StaticResource Secondary}" Margin="0,0,0,12"/>
+                            <ItemsControl ItemsSource="{Binding Discovery}" ItemTemplate="{StaticResource StatCard}"
+                                          ItemsPanel="{StaticResource Wrap}" IsEnabled="{Binding CanEdit}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 6..11 lists -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=6}"><d:BulkList DataContext="{Binding Pages[0]}"/></Border>
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=7}"><d:BulkList DataContext="{Binding Pages[1]}"/></Border>
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=8}"><d:BulkList DataContext="{Binding Pages[5]}"/></Border>
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=9}"><d:BulkList DataContext="{Binding Pages[6]}"/></Border>
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=10}"><d:BulkList DataContext="{Binding Pages[2]}"/></Border>
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=11}"><d:BulkList DataContext="{Binding Pages[3]}"/></Border>
+
+                <!-- 14 Position -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=14}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+                            <TextBlock Text="{d:T Position}" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="{d:T PositionHint}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                            <Border Style="{StaticResource Card}" IsEnabled="{Binding HasSave}">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T PositionCurrent}" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock Text="{Binding PositionSummary}" Margin="0,0,0,8"/>
+                                    <WrapPanel>
+                                        <TextBlock Text="{d:T GpsName}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox Text="{Binding PositionName, UpdateSourceTrigger=PropertyChanged}" Width="240" MaxLength="80"
+                                                 AutomationProperties.Name="{d:T GpsName}" Margin="0,0,8,0"/>
+                                        <Button Content="{d:T GpsCapture}" Command="{Binding CapturePositionCommand}"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T PositionLibrary}" Style="{StaticResource SectionTitle}"/>
+                                    <WrapPanel Margin="0,0,0,8">
+                                        <Button Content="{d:T GpsPaste}" Command="{Binding PastePositionCommand}" Margin="0,0,6,6"/>
+                                        <WrapPanel IsEnabled="{Binding HasPosition}">
+                                            <Button Content="{d:T GpsCopy}" Command="{Binding CopyPositionCommand}" Margin="0,0,6,6"/>
+                                            <Button Content="{d:T GpsDelete}" Command="{Binding DeletePositionCommand}" Margin="0,0,6,6"/>
+                                        </WrapPanel>
+                                    </WrapPanel>
+                                    <ListBox ItemsSource="{Binding SavedPositions}" SelectedItem="{Binding SelectedPosition}" MaxHeight="220"
+                                             MinHeight="60" AutomationProperties.Name="{d:T PositionLibrary}"/>
+                                    <TextBlock Text="{Binding SelectedPlace}" Margin="0,8,0,0"/>
+                                    <StackPanel IsEnabled="{Binding CanEdit}" Margin="0,8,0,0">
+                                        <Button Content="{d:T PositionApply}" Command="{Binding ApplyPositionCommand}" HorizontalAlignment="Left"
+                                                Style="{StaticResource Primary}" IsEnabled="{Binding HasPosition}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 15 Convoy -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=15}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+                            <TextBlock Text="{d:T Convoy}" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="{d:T ConvoyHint}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                            <Border Style="{StaticResource Card}" IsEnabled="{Binding HasSave}">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T ConvoyCreate}" Style="{StaticResource SectionTitle}"/>
+                                    <WrapPanel>
+                                        <TextBlock Text="{d:T GpsName}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox Text="{Binding PackName, UpdateSourceTrigger=PropertyChanged}" Width="240" MaxLength="80"
+                                                 AutomationProperties.Name="{d:T GpsName}" Margin="0,0,8,0"/>
+                                        <Button Content="{d:T ConvoyFromSave}" Command="{Binding CreatePackCommand}"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T ConvoyPack}" Style="{StaticResource SectionTitle}"/>
+                                    <WrapPanel Margin="0,0,0,8">
+                                        <Button Content="{d:T GpsImport}" Command="{Binding OpenPackCommand}" Margin="0,0,6,6"/>
+                                        <Button Content="{d:T GpsPaste}" Command="{Binding PastePackCommand}" Margin="0,0,6,6"/>
+                                        <WrapPanel IsEnabled="{Binding HasPack}">
+                                            <Button Content="{d:T GpsExport}" Command="{Binding ExportPackCommand}" Margin="0,0,6,6"/>
+                                            <Button Content="{d:T GpsCopy}" Command="{Binding CopyPackCommand}" Margin="0,0,6,6"/>
+                                        </WrapPanel>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding PackSummary}" TextWrapping="Wrap"/>
+                                    <StackPanel IsEnabled="{Binding CanEdit}" Margin="0,8,0,0">
+                                        <Button Content="{d:T GpsApply}" Command="{Binding ApplyPackCommand}" HorizontalAlignment="Left"
+                                                Style="{StaticResource Primary}" IsEnabled="{Binding HasPack}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 13 GPS -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=13}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+                            <TextBlock Text="{d:T Gps}" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="{d:T GpsHint}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                            <Border Style="{StaticResource Card}" IsEnabled="{Binding HasSave}">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T GpsCurrent}" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock Text="{Binding GpsSummary}" Margin="0,0,0,8"/>
+                                    <WrapPanel>
+                                        <TextBlock Text="{d:T GpsName}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox Text="{Binding RouteName, UpdateSourceTrigger=PropertyChanged}" Width="240" MaxLength="80"
+                                                 AutomationProperties.Name="{d:T GpsName}" Margin="0,0,8,0"/>
+                                        <Button Content="{d:T GpsCapture}" Command="{Binding CaptureRouteCommand}"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T GpsLibrary}" Style="{StaticResource SectionTitle}"/>
+                                    <WrapPanel Margin="0,0,0,8">
+                                        <Button Content="{d:T GpsImport}" Command="{Binding ImportRouteCommand}" Margin="0,0,6,6"/>
+                                        <Button Content="{d:T GpsPaste}" Command="{Binding PasteRouteCommand}" Margin="0,0,6,6"/>
+                                        <WrapPanel IsEnabled="{Binding HasRoute}">
+                                            <Button Content="{d:T GpsExport}" Command="{Binding ExportRouteCommand}" Margin="0,0,6,6"/>
+                                            <Button Content="{d:T GpsCopy}" Command="{Binding CopyRouteCommand}" Margin="0,0,6,6"/>
+                                            <Button Content="{d:T GpsDelete}" Command="{Binding DeleteRouteCommand}" Margin="0,0,6,6"/>
+                                        </WrapPanel>
+                                    </WrapPanel>
+                                    <ListBox ItemsSource="{Binding Routes}" SelectedItem="{Binding SelectedRoute}" MaxHeight="220"
+                                             MinHeight="60" AutomationProperties.Name="{d:T GpsLibrary}"/>
+                                    <ItemsControl ItemsSource="{Binding RoutePoints}" Margin="0,8,0,0"/>
+                                    <StackPanel IsEnabled="{Binding CanEdit}" Margin="0,8,0,0">
+                                        <Button Content="{d:T GpsApply}" Command="{Binding ApplyRouteCommand}" HorizontalAlignment="Left"
+                                                Style="{StaticResource Primary}" IsEnabled="{Binding HasRoute}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 12 Settings -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=12}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="560" HorizontalAlignment="Left">
+                            <TextBlock Text="{d:T Settings}" Style="{StaticResource PageTitle}"/>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T Theme}" Style="{StaticResource Secondary}"/>
+                                    <ComboBox x:Name="ThemeBox" Width="220" HorizontalAlignment="Left" Margin="0,4,0,12"
+                                              AutomationProperties.Name="{d:T Theme}">
+                                        <ComboBoxItem Content="{d:T ThemeDark}"/>
+                                        <ComboBoxItem Content="{d:T ThemeLight}"/>
+                                    </ComboBox>
+                                    <TextBlock Text="{d:T Language}" Style="{StaticResource Secondary}"/>
+                                    <ComboBox x:Name="LanguageBox" Width="220" HorizontalAlignment="Left" Margin="0,4,0,0"
+                                              AutomationProperties.Name="{d:T Language}">
+                                        <ComboBoxItem Content="English" Tag="en"/>
+                                        <ComboBoxItem Content="Română" Tag="ro"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Border>
+                            <Button Content="{d:T CheckUpdates}" Command="{Binding CheckUpdatesCommand}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                            <TextBlock Text="{d:T About}" Style="{StaticResource SectionTitle}"/>
+                            <Border Style="{StaticResource Card}">
+                                <DockPanel>
+                                    <Image DockPanel.Dock="Left" Source="logo.png" Width="72" Height="72" Margin="0,0,14,0" VerticalAlignment="Top"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{d:T Title}" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Version, StringFormat=v{0}}" Style="{StaticResource Secondary}"/>
+                                        <TextBlock Text="{d:T AboutText}" Style="{StaticResource Secondary}" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </DockPanel>
+
+        <Border Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,48" MaxWidth="460"
+                Style="{StaticResource Toast}">
+            <TextBlock Text="{Binding Toast}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}"
+                       AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+    </Grid>
+</Window>
