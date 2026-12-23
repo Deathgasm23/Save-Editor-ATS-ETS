@@ -746,7 +746,7 @@
                                             <Grid.LayoutTransform>
                                                 <ScaleTransform ScaleX="{Binding MapZoom}" ScaleY="{Binding MapZoom}"/>
                                             </Grid.LayoutTransform>
-                                            <Path Data="{Binding MapRoads}" Stroke="#8C949E" StrokeThickness="{Binding MapLine}" IsHitTestVisible="False"/>
+                                            <Path x:Name="MapRoadsPath" Data="{Binding MapRoads}" Stroke="#8C949E" StrokeThickness="{Binding MapLine}" IsHitTestVisible="False"/>
                                             <ItemsControl ItemsSource="{Binding MapCountries}" IsHitTestVisible="False">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate><Canvas/></ItemsPanelTemplate>

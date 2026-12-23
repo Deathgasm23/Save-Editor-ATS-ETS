@@ -60,7 +60,7 @@ public sealed partial class MainViewModel
         var game = SelectedGame;
         var folder = GameFolder(game) ?? throw new DirectoryNotFoundException(Loc.Get("GameNotFound", game));
         var ats = game == Core.Profiles.Games[1];
-        var cache = Path.Combine(MapCache, $"{(ats ? "ats" : "ets2")}-{Fingerprint(folder)}-r.txt"); // "-r": scans with the road lines
+        var cache = Path.Combine(MapCache, $"{(ats ? "ats" : "ets2")}-{Fingerprint(folder)}-i.txt"); // "-i": scans with pictures
         var prefix = ats ? "ats" : "ets2";
         // A scan of an older game version means the game was updated since: scan again without being asked.
         if (cachedOnly && !File.Exists(cache) && !(Directory.Exists(MapCache) && Directory.EnumerateFiles(MapCache, $"{prefix}-*.txt").Any()))
@@ -80,6 +80,7 @@ public sealed partial class MainViewModel
             var lines = await File.ReadAllLinesAsync(cache, cancel);
             _map = await Task.Run(() => MapData.Parse(lines), cancel);
             _mapGame = game;
+            UseIcons(cache + ".icons");
             MapStatus = Loc.Get("MapReady", _map.Items.Count, File.GetLastWriteTime(cache));
         }
         finally

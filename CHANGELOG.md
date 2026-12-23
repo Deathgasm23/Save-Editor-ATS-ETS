@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.0
+- Driver portraits from your game.
+- Smooth zoom on the map.
+
 ## 2.5.0
 - Create a job: choose the companies, the cargo and the urgency.
 - Hire and dismiss drivers.

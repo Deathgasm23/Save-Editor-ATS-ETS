@@ -12,12 +12,7 @@ if (args.Length != 3)
 
 try
 {
-    // DLC archives come first so their sectors win over the base game's.
-    var readers = Directory.GetFiles(args[0], "*.scs")
-        .OrderByDescending(p => Path.GetFileName(p).StartsWith("dlc_", StringComparison.Ordinal))
-        .ThenBy(p => p, StringComparer.Ordinal)
-        .Select(p => (IHashFsReader)HashFsReader.Open(p))
-        .ToArray();
+    var readers = Archives(args[0]);
     var files = new AssetLoader(readers.ToArray());
     var map = Map.Open(args[1], files);
 
@@ -93,6 +88,27 @@ try
         .Select(r => (A: r.Node.Position, B: ((Node)r.ForwardNode).Position))
         .Select(r => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"R {r.A.X:F0} {r.A.Z:F0} {r.B.X:F0} {r.B.Z:F0}")));
 
+    // The faces of the drivers, for the lists.
+    var icons = Directory.CreateDirectory(args[2] + ".icons").FullName;
+    IEnumerable<string> Listed(string folder) => readers.Where(r => r.DirectoryExists(folder))
+        .SelectMany(r => r.GetDirectoryListing(folder).Files)
+        .Select(p => p.StartsWith('/') ? p.TrimEnd('/') : $"{folder}/{p.TrimEnd('/')}").Distinct();
+
+    void Picture(string tobj, string name, int shrink)
+    {
+        var reader = readers.FirstOrDefault(r => r.FileExists(tobj));
+        var dds = reader?.Extract(tobj).FirstOrDefault(p => p.Length > 148 && p[0] == 'D' && p[1] == 'D' && p[2] == 'S');
+        if (dds is null || Pixels(dds, shrink) is not { } picture)
+            return;
+        File.WriteAllBytes(Path.Combine(icons, name), picture);
+    }
+
+    // Driver N of the save has picture N; 64 pixels are enough for a list.
+    foreach (var tobj in Listed("/material/ui/driver").Where(f => f.EndsWith(".tobj", StringComparison.Ordinal)))
+        if (int.TryParse(Path.GetFileNameWithoutExtension(tobj), out var number))
+            try { Picture(tobj, $"driver.{number}", 4); }
+            catch (Exception e) { Console.Error.WriteLine($"{tobj}: {e.Message}"); }
+
     File.WriteAllLines(args[2] + ".tmp", lines);
     File.Move(args[2] + ".tmp", args[2], overwrite: true);
     Console.WriteLine(lines.Count);
@@ -103,3 +119,45 @@ catch (Exception e)
     Console.Error.WriteLine(e.Message);
     return 1;
 }
+
+// A 32-bit DDS as width, height and BGRA pixels, shrunk by whole steps. Compressed textures are left out.
+static byte[]? Pixels(byte[] dds, int shrink)
+{
+    int Int(int at) => BitConverter.ToInt32(dds, at);
+    var dx10 = Int(84) == 0x30315844; // "DX10"
+    bool rgba;
+    if (dx10 && Int(128) is 87 or 91)
+        rgba = false;
+    else if (dx10 && Int(128) is 28 or 29)
+        rgba = true;
+    else if (Int(84) == 0 && Int(88) == 32)
+        rgba = Int(92) == 0xFF;
+    else
+        return null;
+    var (height, width, start) = (Int(12), Int(16), dx10 ? 148 : 128);
+    if (width is <= 0 or > 1024 || height is <= 0 or > 1024 || dds.Length < start + width * height * 4)
+        return null;
+    var (w, h) = (width / shrink, height / shrink);
+    var result = new byte[8 + w * h * 4];
+    BitConverter.TryWriteBytes(result.AsSpan(0), w);
+    BitConverter.TryWriteBytes(result.AsSpan(4), h);
+    for (var y = 0; y < h; y++)
+        for (var x = 0; x < w; x++)
+            for (var c = 0; c < 4; c++)
+            {
+                var sum = 0;
+                for (var dy = 0; dy < shrink; dy++)
+                    for (var dx = 0; dx < shrink; dx++)
+                        sum += dds[start + ((y * shrink + dy) * width + x * shrink + dx) * 4 + c];
+                var channel = rgba && c != 3 ? 2 - c : c;
+                result[8 + (y * w + x) * 4 + channel] = (byte)(sum / (shrink * shrink));
+            }
+    return result;
+}
+
+// DLC archives come first so their sectors win over the base game's.
+static IHashFsReader[] Archives(string game) => Directory.GetFiles(game, "*.scs")
+    .OrderByDescending(p => Path.GetFileName(p).StartsWith("dlc_", StringComparison.Ordinal))
+    .ThenBy(p => p, StringComparer.Ordinal)
+    .Select(p => (IHashFsReader)HashFsReader.Open(p))
+    .ToArray();

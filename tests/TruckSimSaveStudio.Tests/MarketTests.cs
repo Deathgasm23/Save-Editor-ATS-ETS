@@ -90,3 +90,14 @@ public sealed class MarketTests
             Jobs.Create(document, "company.volatile.aaa.berlin", "company.volatile.bbb.paris", "cargo.gold", 0, 900));
     }
 }
+
+public sealed class GameIconsTests
+{
+    [Fact]
+    public void OnlyWholePicturesAreReadAndNamesStayInTheFolder()
+    {
+        Assert.Equal(1, GameIcons.Read([1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 4])!.Value.Width);
+        Assert.Null(GameIcons.Read([2, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 4]));
+        Assert.DoesNotContain('/', GameIcons.Key("/def/../../x\\y.sii"));
+    }
+}

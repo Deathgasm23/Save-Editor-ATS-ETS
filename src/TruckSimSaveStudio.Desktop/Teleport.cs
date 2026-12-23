@@ -30,12 +30,14 @@ public sealed partial class MainViewModel
 
     [ObservableProperty] private IReadOnlyList<MapPoint> _mapPoints = [];
     [ObservableProperty] private double _mapHeight = 400;
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(MapDetail)), NotifyPropertyChangedFor(nameof(MapLine))]
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(MapDetail))]
     private double _mapZoom = 1;
+
+    /// <summary>Set when a zoom ends: redrawing 100,000 road pieces on every frame would stutter.</summary>
+    [ObservableProperty] private double _mapLine = 0.8;
 
     // Dots, names and lines grow slower than the map, so zooming in opens up room between them.
     public double MapDetail => 1 / Math.Sqrt(MapZoom);
-    public double MapLine => 0.8 * MapDetail;
     [ObservableProperty] private MapPoint? _mapSelected;
 
     partial void OnTeleportCityChanged(Choice? value) => MapSelected = MapPoints.FirstOrDefault(p => p.Id == value?.Id);

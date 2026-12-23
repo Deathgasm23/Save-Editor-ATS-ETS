@@ -110,6 +110,7 @@
                             AutomationProperties.Name="{d:T Close}" ToolTip="{d:T Close}">
                         <TextBlock Text="&#xE711;" FontFamily="{StaticResource IconFont}"/>
                     </Button>
+                    <Image Source="{Binding Focused.Card.Image}" MaxHeight="96" HorizontalAlignment="Left" Margin="0,0,0,8"/>
                     <TextBlock Text="{Binding Focused.Card.Title}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
                 </DockPanel>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
@@ -184,6 +185,7 @@
                                           AutomationProperties.Name="{Binding Card.Title}"/>
                                 <TextBlock Text="{Binding Card.Title}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                             </DockPanel>
+                            <Image Source="{Binding Card.Image}" Height="56" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                             <TextBlock Text="{Binding Card.Subtitle}" Style="{StaticResource Secondary}" Margin="0,2,0,0"/>
                             <ItemsControl ItemsSource="{Binding Card.Tags}" ItemsPanel="{StaticResource Wrap}" Margin="0,8,0,0">
                                 <ItemsControl.ItemTemplate>

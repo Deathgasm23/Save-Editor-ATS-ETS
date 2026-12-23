@@ -19,7 +19,7 @@ public sealed record VehicleRow(
 
 public sealed record DriverRow(
     string Driver, string Garage, string City, int Adr, int LongDistance, int HighValue, int Fragile, int Urgent, int Eco,
-    long Experience, bool Truck, bool Maxed);
+    long Experience, bool Truck, bool Maxed, System.Windows.Media.ImageSource? Icon);
 
 public sealed record DealerRow(string City, string Country, string Brand, bool Discovered);
 
@@ -109,7 +109,7 @@ public sealed partial class MainViewModel
              new("XP", "Experience", "{0:N0}"), new(Loc.Get("HasTruck"), "Truck")],
             [new(Loc.Get("NotMaxed"), r => !((DriverRow)r).Maxed), new(Loc.Get("WithoutTruck"), r => !((DriverRow)r).Truck),
              new(Loc.Get("WithoutGarage"), r => ((DriverRow)r).Garage.Length == 0)])
-        { CardOf = r => DriverCard((DriverRow)r) };
+        { CardOf = r => DriverCard((DriverRow)r), HasIcons = true };
         var skills = SkillChoices.Select(k => Loc.Get(k)).ToArray();
         var skill = new Field(Loc.Get("Skill"), skills[0]) { IsChoice = true, Options = skills };
         var level = new Field(Loc.Get("LevelRange"), "6");
@@ -166,7 +166,7 @@ public sealed partial class MainViewModel
             [new(Loc.Get("Driver"), "Driver"), new("ADR", "Adr"), new(Loc.Get("LongDistance"), "LongDistance"),
              new(Loc.Get("HighValue"), "HighValue"), new(Loc.Get("Fragile"), "Fragile"), new(Loc.Get("Urgent"), "Urgent"),
              new(Loc.Get("Eco"), "Eco"), new("XP", "Experience", "{0:N0}")],
-            []);
+            []) { HasIcons = true };
         var garage = new Field(Loc.Get("ToGarage")) { IsChoice = true };
         page.Fields.Add(garage);
         Add(page, "Hire", (d, ids) =>
@@ -263,7 +263,7 @@ public sealed partial class MainViewModel
         page.Show(drivers.Select(d => (d.Id, (object)new DriverRow(
             "#" + d.Id[(d.Id.LastIndexOf('.') + 1)..], d.Garage.Length == 0 ? "" : CityName(d.Garage), CityName(d.CurrentCity),
             BitOperations.PopCount((uint)d.Skills.Adr), d.Skills.LongDistance, d.Skills.HighValue, d.Skills.Fragile,
-            d.Skills.Urgent, d.Skills.Eco, d.Experience, d.HasTruck, d.Maxed))));
+            d.Skills.Urgent, d.Skills.Eco, d.Experience, d.HasTruck, d.Maxed, Icon(d.Id)))));
         page.SetExtraFilters(drivers.Where(d => d.Garage.Length > 0).Select(d => CityName(d.Garage)).Distinct().Order()
             .Select(name => new Filter($"{Loc.Get("Garage")}: {name}", r => ((DriverRow)r).Garage == name)));
 
@@ -278,7 +278,7 @@ public sealed partial class MainViewModel
         recruits.Show(Drivers.Available(document).Select(d => (d.Id, (object)new DriverRow(
             "#" + d.Id[(d.Id.LastIndexOf('.') + 1)..], "", "", BitOperations.PopCount((uint)d.Skills.Adr),
             d.Skills.LongDistance, d.Skills.HighValue, d.Skills.Fragile, d.Skills.Urgent, d.Skills.Eco, d.Experience,
-            false, d.Maxed))));
+            false, d.Maxed, Icon(d.Id)))));
         var into = recruits.Fields[0];
         var picked = into.Value;
         into.Options = target.Options;

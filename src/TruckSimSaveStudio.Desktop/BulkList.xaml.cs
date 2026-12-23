@@ -36,6 +36,19 @@ public partial class BulkList : UserControl
             SortMemberPath = nameof(Row.IsChecked),
         });
 
+        if (page.HasIcons)
+        {
+            var picture = new FrameworkElementFactory(typeof(Image));
+            picture.SetBinding(Image.SourceProperty, new Binding("Data.Icon"));
+            picture.SetValue(HeightProperty, 32.0);
+            picture.SetValue(MarginProperty, new Thickness(4, 1, 8, 1));
+            Grid.Columns.Add(new DataGridTemplateColumn
+            {
+                CellTemplate = new DataTemplate { VisualTree = picture },
+                CanUserSort = false,
+            });
+        }
+
         foreach (var column in page.Columns)
             Grid.Columns.Add(new DataGridTextColumn
             {

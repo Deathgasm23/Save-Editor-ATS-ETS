@@ -15,7 +15,7 @@ public sealed partial class MainViewModel
         [
             Level("Adr", d.Adr), Level("LongDistance", d.LongDistance), Level("HighValue", d.HighValue),
             Level("Fragile", d.Fragile), Level("Urgent", d.Urgent), Level("Eco", d.Eco),
-        ]);
+        ], d.Icon);
 
     private static Card VehicleCard(VehicleRow v, bool fuel) => new(
         $"{v.Manufacturer} {v.Model}".Trim(),

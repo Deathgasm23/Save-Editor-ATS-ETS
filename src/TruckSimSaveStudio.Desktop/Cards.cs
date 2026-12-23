@@ -8,7 +8,8 @@ namespace TruckSimSaveStudio.Desktop;
 public sealed record Meter(string Label, double Ratio, string Text);
 
 /// <summary>How one row looks as a card.</summary>
-public sealed record Card(string Title, string Subtitle, IReadOnlyList<string> Tags, IReadOnlyList<Meter> Meters);
+public sealed record Card(string Title, string Subtitle, IReadOnlyList<string> Tags, IReadOnlyList<Meter> Meters,
+    System.Windows.Media.ImageSource? Image = null);
 
 public sealed record Detail(string Label, string Value);
 
@@ -17,6 +18,7 @@ public sealed partial class ListPage
 {
     public Func<object, Card>? CardOf { get; init; }
 
+    public bool HasIcons { get; init; }
     public bool HasCards => CardOf is not null;
     public bool CardsShown => HasCards && ShowCards;
     public bool TableShown => !CardsShown;

@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media.Animation;
@@ -103,18 +104,42 @@ public partial class MainWindow : Window
         e.Handled = true; // over the map the wheel zooms, it does not scroll the page
     }
 
-    /// <summary>Zooms keeping the point under the mouse, or the middle of the view, where it is.</summary>
+    private double _zoomTarget;
+    private Point _zoomAt, _zoomAnchor;
+    private bool _zooming;
+
+    /// <summary>Glides to the new zoom, keeping the point under the mouse, or the middle of the view, where it is.</summary>
     private void ZoomMap(double factor, Point? at)
     {
         if (DataContext is not MainViewModel model)
             return;
-        var point = at ?? new Point(MapView.ViewportWidth / 2, MapView.ViewportHeight / 2);
-        var old = model.MapZoom;
-        model.MapZoom = Math.Clamp(old * factor, 1, 6);
-        var (x, y) = ((MapView.HorizontalOffset + point.X) / old, (MapView.VerticalOffset + point.Y) / old);
+        _zoomTarget = Math.Clamp((_zooming ? _zoomTarget : model.MapZoom) * factor, 1, 6);
+        _zoomAt = at ?? new Point(MapView.ViewportWidth / 2, MapView.ViewportHeight / 2);
+        _zoomAnchor = new Point((MapView.HorizontalOffset + _zoomAt.X) / model.MapZoom,
+            (MapView.VerticalOffset + _zoomAt.Y) / model.MapZoom);
+        if (_zooming || _zoomTarget == model.MapZoom)
+            return;
+        _zooming = true;
+        // The roads are stretched as a picture while moving and drawn again at the end.
+        MapRoadsPath.CacheMode = new BitmapCache(Math.Min(3, Math.Max(model.MapZoom, _zoomTarget)));
+        CompositionTarget.Rendering += ZoomStep;
+    }
+
+    private void ZoomStep(object? sender, EventArgs e)
+    {
+        var model = (MainViewModel)DataContext;
+        var zoom = model.MapZoom + (_zoomTarget - model.MapZoom) * 0.22;
+        var done = Math.Abs(_zoomTarget - zoom) < 0.005;
+        model.MapZoom = done ? _zoomTarget : zoom;
         MapView.UpdateLayout();
-        MapView.ScrollToHorizontalOffset(x * model.MapZoom - point.X);
-        MapView.ScrollToVerticalOffset(y * model.MapZoom - point.Y);
+        MapView.ScrollToHorizontalOffset(_zoomAnchor.X * model.MapZoom - _zoomAt.X);
+        MapView.ScrollToVerticalOffset(_zoomAnchor.Y * model.MapZoom - _zoomAt.Y);
+        if (!done)
+            return;
+        CompositionTarget.Rendering -= ZoomStep;
+        _zooming = false;
+        MapRoadsPath.CacheMode = null;
+        model.MapLine = 0.8 * model.MapDetail;
     }
 }
 
