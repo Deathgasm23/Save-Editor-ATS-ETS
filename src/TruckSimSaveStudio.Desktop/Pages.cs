@@ -27,7 +27,7 @@ public sealed record AgencyRow(string City, string Country, bool Discovered);
 
 public sealed partial class MainViewModel
 {
-    private const int CitiesPage = 0, GaragesPage = 1, TrucksPage = 2, TrailersPage = 3, DriversPage = 4, DealersPage = 5, AgenciesPage = 6;
+    private const int CitiesPage = 0, GaragesPage = 1, TrucksPage = 2, TrailersPage = 3, DriversPage = 4, DealersPage = 5, AgenciesPage = 6, RecruitsPage = 7;
 
     private static readonly string[] SkillChoices = ["AllSkills", "Adr", "LongDistance", "HighValue", "Fragile", "Urgent", "Eco"];
 
@@ -97,7 +97,7 @@ public sealed partial class MainViewModel
         Add(trailers, "RemovePermanent", (d, ids) => Fleet.RepairTrailers(d, ids, Repair.PermanentWear));
         Add(trailers, "FullRestore", (d, ids) => Fleet.RepairTrailers(d, ids, Repair.All));
 
-        return [cities, garages, trucks, trailers, CreateDrivers(), CreateDealers(), CreateAgencies()];
+        return [cities, garages, trucks, trailers, CreateDrivers(), CreateDealers(), CreateAgencies(), CreateRecruits()];
     }
 
     private ListPage CreateDrivers()
@@ -129,6 +129,7 @@ public sealed partial class MainViewModel
                 ?? throw new InvalidOperationException(Loc.Get("ChooseGarage"));
             return BulkResult.Apply(ids, id => Drivers.Move(d, id, target));
         });
+        Add(page, "Fire", (d, ids) => BulkResult.Apply(ids, id => Drivers.Fire(d, id) ? true : null));
         return page;
     }
 
@@ -158,6 +159,24 @@ public sealed partial class MainViewModel
         int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var value) && value <= max
             ? value
             : throw new FormatException($"0 .. {max:N0}");
+
+    private ListPage CreateRecruits()
+    {
+        var page = new ListPage(Loc.Get("Recruits"),
+            [new(Loc.Get("Driver"), "Driver"), new("ADR", "Adr"), new(Loc.Get("LongDistance"), "LongDistance"),
+             new(Loc.Get("HighValue"), "HighValue"), new(Loc.Get("Fragile"), "Fragile"), new(Loc.Get("Urgent"), "Urgent"),
+             new(Loc.Get("Eco"), "Eco"), new("XP", "Experience", "{0:N0}")],
+            []);
+        var garage = new Field(Loc.Get("ToGarage")) { IsChoice = true };
+        page.Fields.Add(garage);
+        Add(page, "Hire", (d, ids) =>
+        {
+            var target = _driverTargets.GetValueOrDefault(garage.Value)
+                ?? throw new InvalidOperationException(Loc.Get("ChooseGarage"));
+            return BulkResult.Apply(ids, id => Drivers.Hire(d, id, target));
+        });
+        return page;
+    }
 
     private ListPage CreateDealers()
     {
@@ -194,6 +213,7 @@ public sealed partial class MainViewModel
             RefreshGps();
             RefreshPosition();
             RefreshTeleport();
+            RefreshJobs();
             return;
         }
         var document = save.Document;
@@ -212,6 +232,7 @@ public sealed partial class MainViewModel
         RefreshGps();
         RefreshPosition();
         RefreshTeleport();
+        RefreshJobs();
     }
 
     private void FillCities(SiiDocument document)
@@ -252,6 +273,16 @@ public sealed partial class MainViewModel
         var chosen = target.Value;
         target.Options = [.. _driverTargets.Keys.Order()];
         target.Value = target.Options.Contains(chosen) ? chosen : "";
+
+        var recruits = Pages[RecruitsPage];
+        recruits.Show(Drivers.Available(document).Select(d => (d.Id, (object)new DriverRow(
+            "#" + d.Id[(d.Id.LastIndexOf('.') + 1)..], "", "", BitOperations.PopCount((uint)d.Skills.Adr),
+            d.Skills.LongDistance, d.Skills.HighValue, d.Skills.Fragile, d.Skills.Urgent, d.Skills.Eco, d.Experience,
+            false, d.Maxed))));
+        var into = recruits.Fields[0];
+        var picked = into.Value;
+        into.Options = target.Options;
+        into.Value = into.Options.Contains(picked) ? picked : "";
     }
 
     private void FillDealers(SiiDocument document)

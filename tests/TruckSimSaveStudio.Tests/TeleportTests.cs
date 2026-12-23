@@ -92,7 +92,9 @@ public class TeleportTests
     [Fact]
     public void Service_stations_come_from_the_scan()
     {
-        var map = MapData.Parse(["I 1 Road", "S aalborg 10.5 1 -20 1 0 0 0"]);
+        var map = MapData.Parse(["I 1 Road", "S aalborg 10.5 1 -20 1 0 0 0", "R 0 0 5 -5"]);
+
+        Assert.Equal([(0f, 0f, 5f, -5f)], map.Lines);
 
         Assert.Equal("(&41280000, 1, -20) (1; 0, 0, 0)", map.Stations["aalborg"]);
     }

@@ -289,19 +289,6 @@
   <data name="Minimize" xml:space="preserve"><value>Minimizează</value></data>
   <data name="Maximize" xml:space="preserve"><value>Maximizează sau restaurează</value></data>
   <data name="OpenFolder" xml:space="preserve"><value>Deschide folderul jocului</value></data>
-  <data name="QbVisit" xml:space="preserve"><value>Vizitează</value></data>
-  <data name="QbVisitTip" xml:space="preserve"><value>Marchează orașele selectate ca vizitate</value></data>
-  <data name="QbBuy" xml:space="preserve"><value>Cumpără</value></data>
-  <data name="QbBuyTip" xml:space="preserve"><value>Cumpără garajele selectate</value></data>
-  <data name="QbMaxUpgrade" xml:space="preserve"><value>Extinde maxim</value></data>
-  <data name="QbMaxUpgradeTip" xml:space="preserve"><value>Extinde la maximum garajele selectate</value></data>
-  <data name="QbRepair" xml:space="preserve"><value>Repară</value></data>
-  <data name="QbRepairTip" xml:space="preserve"><value>Repară camioanele selectate, sau remorcile pe pagina de remorci</value></data>
-  <data name="QbRefill" xml:space="preserve"><value>Alimentează</value></data>
-  <data name="QbRefillTip" xml:space="preserve"><value>Alimentează camioanele selectate</value></data>
-  <data name="QbDiscover" xml:space="preserve"><value>Descoperă 100%</value></data>
-  <data name="QbDiscoverTip" xml:space="preserve"><value>Deschide descoperirea hărții</value></data>
-  <data name="SelectFirst" xml:space="preserve"><value>Bifează mai întâi elementele, apoi apasă din nou butonul.</value></data>
   <data name="CurrentGame" xml:space="preserve"><value>Joc:</value></data>
   <data name="CurrentTruck" xml:space="preserve"><value>Camion (condus)</value></data>
   <data name="NoTruck" xml:space="preserve"><value>În această salvare nu conduci niciun camion.</value></data>
@@ -320,4 +307,44 @@
   <data name="MapDiscoveryPct" xml:space="preserve"><value>Hartă descoperită:</value></data>
   <data name="VisitedCitiesLabel" xml:space="preserve"><value>Orașe vizitate:</value></data>
   <data name="ToggleTheme" xml:space="preserve"><value>Temă deschisă sau închisă</value></data>
+  <data name="CopySettings" xml:space="preserve"><value>Copiază setări</value></data>
+  <data name="HintCopySettings" xml:space="preserve"><value>Controalele și setările dintr-un profil în altul.</value></data>
+  <data name="CopyText" xml:space="preserve"><value>Închide întâi jocul. Fișierele înlocuite primesc backup.</value></data>
+  <data name="CopyFromLabel" xml:space="preserve"><value>Copiază din</value></data>
+  <data name="CopyToLabel" xml:space="preserve"><value>În</value></data>
+  <data name="CopyControlsLabel" xml:space="preserve"><value>Controale (controls.sii)</value></data>
+  <data name="CopyGameLabel" xml:space="preserve"><value>Setări de joc (config.cfg)</value></data>
+  <data name="CopyShifterLabel" xml:space="preserve"><value>Scheme de schimbător</value></data>
+  <data name="CopyChoose" xml:space="preserve"><value>Alege ambele profiluri și cel puțin un tip de fișier.</value></data>
+  <data name="CopyConfirm" xml:space="preserve"><value>Înlocuiești setările profilului {1} cu cele din {0}?</value></data>
+  <data name="CopyDone" xml:space="preserve"><value>{0} fișiere copiate în {1}. Cele vechi sunt în backup-uri.</value></data>
+  <data name="OpenBackups" xml:space="preserve"><value>Deschide folderul de backup</value></data>
+  <data name="Recruits" xml:space="preserve"><value>Recrutare</value></data>
+  <data name="HintRecruits" xml:space="preserve"><value>Angajează șoferii oferiți de agenții.</value></data>
+  <data name="Hire" xml:space="preserve"><value>Angajează</value></data>
+  <data name="Fire" xml:space="preserve"><value>Concediază</value></data>
+  <data name="Jobs" xml:space="preserve"><value>Curse și marfă</value></data>
+  <data name="HintJobs" xml:space="preserve"><value>Alege de unde, încotro și ce transporți.</value></data>
+  <data name="JobText" xml:space="preserve"><value>Cursa nouă înlocuiește o ofertă a firmei de plecare. Salvează, apoi ia-o din piața de transport din joc.</value></data>
+  <data name="JobFromCityLabel" xml:space="preserve"><value>Din orașul</value></data>
+  <data name="JobToCityLabel" xml:space="preserve"><value>În orașul</value></data>
+  <data name="JobCompany" xml:space="preserve"><value>Firma</value></data>
+  <data name="JobCargoLabel" xml:space="preserve"><value>Marfa</value></data>
+  <data name="JobUrgencyLabel" xml:space="preserve"><value>Urgență</value></data>
+  <data name="UrgencyNormal" xml:space="preserve"><value>Normală</value></data>
+  <data name="UrgencyImportant" xml:space="preserve"><value>Importantă</value></data>
+  <data name="UrgencyUrgent" xml:space="preserve"><value>Urgentă</value></data>
+  <data name="JobKm" xml:space="preserve"><value>Distanță (km)</value></data>
+  <data name="JobCreate" xml:space="preserve"><value>Creează cursa</value></data>
+  <data name="JobOffersTitle" xml:space="preserve"><value>Ofertele de acum ale firmei</value></data>
+  <data name="JobChoose" xml:space="preserve"><value>Alege ambele firme, marfa și o distanță între 1 și 20000 km.</value></data>
+  <data name="JobDone" xml:space="preserve"><value>Cursă creată: {0}, {1} → {2}</value></data>
+  <data name="DistanceKnown" xml:space="preserve"><value>Distanță luată dintr-o ofertă între aceste orașe.</value></data>
+  <data name="DistanceEstimated" xml:space="preserve"><value>Estimată după hartă; schimb-o dacă știi mai bine.</value></data>
+  <data name="DistanceUnknown" xml:space="preserve"><value>Nicio ofertă nu leagă aceste orașe; scrie distanța.</value></data>
+  <data name="MapTitle" xml:space="preserve"><value>Hartă</value></data>
+  <data name="MapText" xml:space="preserve"><value>Fiecare punct e un oraș cu service. Dă clic pe unul ca să trimiți acolo camionul ales.</value></data>
+  <data name="TeleportConfirm" xml:space="preserve"><value>Muți {0} în {1}?</value></data>
+  <data name="MapZoomIn" xml:space="preserve"><value>Mărește harta</value></data>
+  <data name="MapZoomOut" xml:space="preserve"><value>Micșorează harta</value></data>
 </root>

@@ -16,7 +16,7 @@
     <UseWPF>true</UseWPF>
     <!-- Ships precompiled, so less is compiled at every start. -->
     <PublishReadyToRun>true</PublishReadyToRun>
-    <Version>1.2.0</Version>
+    <Version>2.5.0</Version>
     <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
 

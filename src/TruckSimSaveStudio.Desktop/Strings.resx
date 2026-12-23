@@ -289,19 +289,6 @@
   <data name="Minimize" xml:space="preserve"><value>Minimize</value></data>
   <data name="Maximize" xml:space="preserve"><value>Maximize or restore</value></data>
   <data name="OpenFolder" xml:space="preserve"><value>Open game folder</value></data>
-  <data name="QbVisit" xml:space="preserve"><value>Visit</value></data>
-  <data name="QbVisitTip" xml:space="preserve"><value>Mark the selected cities as visited</value></data>
-  <data name="QbBuy" xml:space="preserve"><value>Buy</value></data>
-  <data name="QbBuyTip" xml:space="preserve"><value>Buy the selected garages</value></data>
-  <data name="QbMaxUpgrade" xml:space="preserve"><value>Max upgrade</value></data>
-  <data name="QbMaxUpgradeTip" xml:space="preserve"><value>Upgrade the selected garages to the largest size</value></data>
-  <data name="QbRepair" xml:space="preserve"><value>Repair</value></data>
-  <data name="QbRepairTip" xml:space="preserve"><value>Repair the selected trucks, or trailers on the trailer page</value></data>
-  <data name="QbRefill" xml:space="preserve"><value>Refill</value></data>
-  <data name="QbRefillTip" xml:space="preserve"><value>Fill the tank of the selected trucks</value></data>
-  <data name="QbDiscover" xml:space="preserve"><value>Discover 100%</value></data>
-  <data name="QbDiscoverTip" xml:space="preserve"><value>Open map discovery</value></data>
-  <data name="SelectFirst" xml:space="preserve"><value>Tick the items first, then press the button again.</value></data>
   <data name="CurrentGame" xml:space="preserve"><value>Game:</value></data>
   <data name="CurrentTruck" xml:space="preserve"><value>Truck (driven)</value></data>
   <data name="NoTruck" xml:space="preserve"><value>No truck is being driven in this save.</value></data>
@@ -320,4 +307,44 @@
   <data name="MapDiscoveryPct" xml:space="preserve"><value>Map discovery:</value></data>
   <data name="VisitedCitiesLabel" xml:space="preserve"><value>Visited cities:</value></data>
   <data name="ToggleTheme" xml:space="preserve"><value>Light or dark theme</value></data>
+  <data name="CopySettings" xml:space="preserve"><value>Copy settings</value></data>
+  <data name="HintCopySettings" xml:space="preserve"><value>Controls and settings from one profile to another.</value></data>
+  <data name="CopyText" xml:space="preserve"><value>Close the game first. The files that get replaced are backed up.</value></data>
+  <data name="CopyFromLabel" xml:space="preserve"><value>Copy from</value></data>
+  <data name="CopyToLabel" xml:space="preserve"><value>Into</value></data>
+  <data name="CopyControlsLabel" xml:space="preserve"><value>Controls (controls.sii)</value></data>
+  <data name="CopyGameLabel" xml:space="preserve"><value>Game settings (config.cfg)</value></data>
+  <data name="CopyShifterLabel" xml:space="preserve"><value>Gear shifter layouts</value></data>
+  <data name="CopyChoose" xml:space="preserve"><value>Choose both profiles and at least one kind of file.</value></data>
+  <data name="CopyConfirm" xml:space="preserve"><value>Replace the settings of {1} with those of {0}?</value></data>
+  <data name="CopyDone" xml:space="preserve"><value>{0} files copied into {1}. The old ones are in the backups.</value></data>
+  <data name="OpenBackups" xml:space="preserve"><value>Open backups folder</value></data>
+  <data name="Recruits" xml:space="preserve"><value>Recruitment</value></data>
+  <data name="HintRecruits" xml:space="preserve"><value>Hire the drivers the agencies offer.</value></data>
+  <data name="Hire" xml:space="preserve"><value>Hire</value></data>
+  <data name="Fire" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Jobs" xml:space="preserve"><value>Jobs and cargo</value></data>
+  <data name="HintJobs" xml:space="preserve"><value>Choose where from, where to and what to haul.</value></data>
+  <data name="JobText" xml:space="preserve"><value>The new job replaces one offer of the company you start from. Save, then take it from the freight market in the game.</value></data>
+  <data name="JobFromCityLabel" xml:space="preserve"><value>From city</value></data>
+  <data name="JobToCityLabel" xml:space="preserve"><value>To city</value></data>
+  <data name="JobCompany" xml:space="preserve"><value>Company</value></data>
+  <data name="JobCargoLabel" xml:space="preserve"><value>Cargo</value></data>
+  <data name="JobUrgencyLabel" xml:space="preserve"><value>Urgency</value></data>
+  <data name="UrgencyNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="UrgencyImportant" xml:space="preserve"><value>Important</value></data>
+  <data name="UrgencyUrgent" xml:space="preserve"><value>Urgent</value></data>
+  <data name="JobKm" xml:space="preserve"><value>Distance (km)</value></data>
+  <data name="JobCreate" xml:space="preserve"><value>Create job</value></data>
+  <data name="JobOffersTitle" xml:space="preserve"><value>Offers of this company now</value></data>
+  <data name="JobChoose" xml:space="preserve"><value>Choose both companies, the cargo and a distance between 1 and 20000 km.</value></data>
+  <data name="JobDone" xml:space="preserve"><value>Job created: {0}, {1} → {2}</value></data>
+  <data name="DistanceKnown" xml:space="preserve"><value>Distance taken from an offer between these cities.</value></data>
+  <data name="DistanceEstimated" xml:space="preserve"><value>Estimated from the map; change it if you know better.</value></data>
+  <data name="DistanceUnknown" xml:space="preserve"><value>No offer links these cities; type the distance.</value></data>
+  <data name="MapTitle" xml:space="preserve"><value>Map</value></data>
+  <data name="MapText" xml:space="preserve"><value>Every dot is a city with a service station. Click one to send the chosen truck there.</value></data>
+  <data name="TeleportConfirm" xml:space="preserve"><value>Move {0} to {1}?</value></data>
+  <data name="MapZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="MapZoomOut" xml:space="preserve"><value>Zoom out</value></data>
 </root>

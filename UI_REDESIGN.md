@@ -1,9 +1,9 @@
 # Redesign interfață (1.2.0, după imaginea de referință)
 
 ## Structură
+- Bara de acțiuni din stânga din imagine a fost scoasă în 2.5.0, la cerere; acțiunile sunt pe fiecare listă.
 - Bară de titlu proprie (WindowChrome), portocalie: mutare, redimensionare și maximizare rămân ale Windows.
 - Bară de lucru: ETS2/ATS, profil, salvare, deschide folderul jocului, reîmprospătare.
-- Stânga: Vizitează, Cumpără, Extinde maxim, Repară, Alimentează, Descoperă 100%. Lucrează doar pe elementele bifate; fără bife deschid lista potrivită.
 - Dreapta: navigare grupată, joc/profil/salvare, modificări nesalvate, Renunță și Salvează.
 - Teme: `Themes/Light.xaml` (crem, implicită) și `Themes/Dark.xaml` (închisă, din Setări).
 - Toate listele folosesc `BulkList.xaml`: căutare, filtre, resetare, selecție, acțiuni active doar cu bife, tabel virtualizat.

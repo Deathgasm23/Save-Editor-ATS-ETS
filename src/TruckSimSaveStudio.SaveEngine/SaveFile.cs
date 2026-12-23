@@ -86,7 +86,7 @@ public sealed class SaveFile
         Replace(info.OriginalPath, data, current);
     }
 
-    private static string Backup(string path, byte[] data, string root, string summary)
+    internal static string Backup(string path, byte[] data, string root, string summary)
     {
         var now = DateTimeOffset.Now;
         var folder = Path.Combine(root, $"{now:yyyyMMdd-HHmmss}-{Guid.NewGuid().ToString("n")[..8]}");
@@ -100,7 +100,7 @@ public sealed class SaveFile
         return folder;
     }
 
-    private static void Replace(string path, byte[] output, byte[] original)
+    internal static void Replace(string path, byte[] output, byte[] original)
     {
         var temp = path + ".tsss-tmp";
         try

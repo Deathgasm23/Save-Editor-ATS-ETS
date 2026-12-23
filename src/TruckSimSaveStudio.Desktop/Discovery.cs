@@ -60,7 +60,7 @@ public sealed partial class MainViewModel
         var game = SelectedGame;
         var folder = GameFolder(game) ?? throw new DirectoryNotFoundException(Loc.Get("GameNotFound", game));
         var ats = game == Core.Profiles.Games[1];
-        var cache = Path.Combine(MapCache, $"{(ats ? "ats" : "ets2")}-{Fingerprint(folder)}-s.txt"); // "-s": scans with service stations
+        var cache = Path.Combine(MapCache, $"{(ats ? "ats" : "ets2")}-{Fingerprint(folder)}-r.txt"); // "-r": scans with the road lines
         var prefix = ats ? "ats" : "ets2";
         // A scan of an older game version means the game was updated since: scan again without being asked.
         if (cachedOnly && !File.Exists(cache) && !(Directory.Exists(MapCache) && Directory.EnumerateFiles(MapCache, $"{prefix}-*.txt").Any()))

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media.Animation;
@@ -90,6 +91,30 @@ public partial class MainWindow : Window
     {
         if (((MainViewModel)DataContext).IsDirty)
             e.Cancel = !Dialog.Ask(Loc.Get("Title"), Loc.Get("ConfirmClose"), Loc.Get("CloseAnyway"));
+    }
+
+    private void MapZoomIn_Click(object sender, RoutedEventArgs e) => ZoomMap(1.3, null);
+
+    private void MapZoomOut_Click(object sender, RoutedEventArgs e) => ZoomMap(1 / 1.3, null);
+
+    private void MapView_Wheel(object sender, MouseWheelEventArgs e)
+    {
+        ZoomMap(e.Delta > 0 ? 1.2 : 1 / 1.2, e.GetPosition(MapView));
+        e.Handled = true; // over the map the wheel zooms, it does not scroll the page
+    }
+
+    /// <summary>Zooms keeping the point under the mouse, or the middle of the view, where it is.</summary>
+    private void ZoomMap(double factor, Point? at)
+    {
+        if (DataContext is not MainViewModel model)
+            return;
+        var point = at ?? new Point(MapView.ViewportWidth / 2, MapView.ViewportHeight / 2);
+        var old = model.MapZoom;
+        model.MapZoom = Math.Clamp(old * factor, 1, 6);
+        var (x, y) = ((MapView.HorizontalOffset + point.X) / old, (MapView.VerticalOffset + point.Y) / old);
+        MapView.UpdateLayout();
+        MapView.ScrollToHorizontalOffset(x * model.MapZoom - point.X);
+        MapView.ScrollToVerticalOffset(y * model.MapZoom - point.Y);
     }
 }
 

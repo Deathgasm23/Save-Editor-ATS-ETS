@@ -59,7 +59,7 @@ public sealed partial class MainViewModel : ObservableObject
     public ListPage[] Pages { get; }
 
     [ObservableProperty] private string _selectedGame = Core.Profiles.Games[0];
-    [ObservableProperty] private IReadOnlyList<Profile> _profileList = [];
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(LocalProfiles))] private IReadOnlyList<Profile> _profileList = [];
     [ObservableProperty] private Profile? _selectedProfile;
     [ObservableProperty] private IReadOnlyList<SaveSlot> _saveList = [];
     [ObservableProperty] private SaveSlot? _selectedSave;

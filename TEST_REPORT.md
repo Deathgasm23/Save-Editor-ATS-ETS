@@ -87,3 +87,10 @@
 - **PASS automat:** 54 de teste trec, unul sărit.
 - **PASS în aplicație (fără scriere pe disc):** pornire la 1500×900 și 1280×720; Orașe, Garaje, Camioane, Panou principal, Teleportare; butonul „Vizitează” fără bife deschide lista, cu „Selectează tot” marchează orașele în memorie.
 - **PENDING:** celelalte butoane din stânga, o salvare prin noua interfață, „Deschide folderul”, butoanele ferestrei, DPI, tema închisă.
+
+## 2.5.0
+
+- Teste: 59 trecute, 1 sărit, 0 eșuate.
+- Probat în aplicație, fără salvare pe disc: crearea unei curse (Aalborg → Aarhus), întrebarea de la clic pe hartă, afișarea paginilor noi.
+- Probat în memorie pe o salvare reală: angajare, concediere, creare de cursă; documentul se parsează după ele.
+- Neverificat: cursele, angajarea și concedierea în joc; copierea setărilor pe profiluri reale (doar teste cu foldere de probă).

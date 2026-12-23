@@ -133,20 +133,6 @@
             </WrapPanel>
         </Border>
 
-        <!-- Quick actions -->
-        <Border Grid.Row="2" Grid.RowSpan="2" Width="96" BorderBrush="{DynamicResource BorderLine}" BorderThickness="0,0,1,0">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="7,6" IsEnabled="{Binding CanEdit}">
-                    <Button Style="{StaticResource QuickBar}" Tag="&#xE707;" Content="{d:T QbVisit}" ToolTip="{d:T QbVisitTip}" Command="{Binding QuickBarCommand}" CommandParameter="Visit" AutomationProperties.Name="{d:T QbVisitTip}"/>
-                    <Button Style="{StaticResource QuickBar}" Tag="&#xE7BF;" Content="{d:T QbBuy}" ToolTip="{d:T QbBuyTip}" Command="{Binding QuickBarCommand}" CommandParameter="Buy" AutomationProperties.Name="{d:T QbBuyTip}"/>
-                    <Button Style="{StaticResource QuickBar}" Tag="&#xE74A;" Content="{d:T QbMaxUpgrade}" ToolTip="{d:T QbMaxUpgradeTip}" Command="{Binding QuickBarCommand}" CommandParameter="MaxUpgrade" AutomationProperties.Name="{d:T QbMaxUpgradeTip}"/>
-                    <Button Style="{StaticResource QuickBar}" Tag="&#xE90F;" Content="{d:T QbRepair}" ToolTip="{d:T QbRepairTip}" Command="{Binding QuickBarCommand}" CommandParameter="Repair" AutomationProperties.Name="{d:T QbRepairTip}"/>
-                    <Button Style="{StaticResource QuickBar}" Tag="&#xEB42;" Content="{d:T QbRefill}" ToolTip="{d:T QbRefillTip}" Command="{Binding QuickBarCommand}" CommandParameter="Refill" AutomationProperties.Name="{d:T QbRefillTip}"/>
-                    <Button Style="{StaticResource QuickBar}" Tag="&#xE909;" Content="{d:T QbDiscover}" ToolTip="{d:T QbDiscoverTip}" Command="{Binding QuickBarCommand}" CommandParameter="Discover" AutomationProperties.Name="{d:T QbDiscoverTip}"/>
-                </StackPanel>
-            </ScrollViewer>
-        </Border>
-
         <!-- Navigation, on the right -->
         <Border Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" Background="{DynamicResource AppBackground}"
                 BorderBrush="{DynamicResource BorderLine}" BorderThickness="1,0,0,0">
@@ -367,6 +353,89 @@
             </DockPanel>
 
             <Grid x:Name="PageArea" Margin="20,14,20,12">
+
+                <!-- 16 Copy settings between profiles -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=16}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Border Style="{StaticResource Card}" MaxWidth="620" HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="{d:T CopyText}" Style="{StaticResource Secondary}" Margin="0,0,0,14"/>
+                                <TextBlock Text="{d:T CopyFromLabel}" Foreground="{DynamicResource TextPrimary}"/>
+                                <ComboBox ItemsSource="{Binding LocalProfiles}" SelectedItem="{Binding CopyFrom}" Width="360"
+                                          HorizontalAlignment="Left" Margin="0,4,0,12" AutomationProperties.Name="{d:T CopyFromLabel}"/>
+                                <TextBlock Text="{d:T CopyToLabel}" Foreground="{DynamicResource TextPrimary}"/>
+                                <ComboBox ItemsSource="{Binding LocalProfiles}" SelectedItem="{Binding CopyTo}" Width="360"
+                                          HorizontalAlignment="Left" Margin="0,4,0,14" AutomationProperties.Name="{d:T CopyToLabel}"/>
+                                <CheckBox Content="{d:T CopyControlsLabel}" IsChecked="{Binding CopyControls}"/>
+                                <CheckBox Content="{d:T CopyGameLabel}" IsChecked="{Binding CopyGame}"/>
+                                <CheckBox Content="{d:T CopyShifterLabel}" IsChecked="{Binding CopyShifter}"/>
+                                <WrapPanel Margin="0,16,0,0">
+                                    <Button Content="{d:T CopySettings}" Command="{Binding CopyProfileSettingsCommand}" Style="{StaticResource Primary}" Margin="0,0,8,0"/>
+                                    <Button Content="{d:T OpenBackups}" Command="{Binding OpenBackupsCommand}"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 17 Jobs -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=17}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                            <Border Style="{StaticResource Card}" IsEnabled="{Binding HasSave}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T JobText}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                    <WrapPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T JobFromCityLabel}" Style="{StaticResource Secondary}"/>
+                                            <ComboBox ItemsSource="{Binding JobFromCities}" SelectedItem="{Binding JobFromCity}" Width="260" AutomationProperties.Name="{d:T JobFromCityLabel}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T JobCompany}" Style="{StaticResource Secondary}"/>
+                                            <ComboBox ItemsSource="{Binding JobFromCompanies}" SelectedItem="{Binding JobFrom}" Width="260" AutomationProperties.Name="{d:T JobCompany}"/>
+                                        </StackPanel>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T JobToCityLabel}" Style="{StaticResource Secondary}"/>
+                                            <ComboBox ItemsSource="{Binding JobToCities}" SelectedItem="{Binding JobToCity}" Width="260" AutomationProperties.Name="{d:T JobToCityLabel}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T JobCompany}" Style="{StaticResource Secondary}"/>
+                                            <ComboBox ItemsSource="{Binding JobToCompanies}" SelectedItem="{Binding JobTo}" Width="260" AutomationProperties.Name="{d:T JobCompany}"/>
+                                        </StackPanel>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T JobCargoLabel}" Style="{StaticResource Secondary}"/>
+                                            <ComboBox ItemsSource="{Binding JobCargos}" SelectedItem="{Binding JobCargo}" Width="260" AutomationProperties.Name="{d:T JobCargoLabel}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T JobUrgencyLabel}" Style="{StaticResource Secondary}"/>
+                                            <ComboBox ItemsSource="{Binding JobUrgencies}" SelectedIndex="{Binding JobUrgency}" Width="150" AutomationProperties.Name="{d:T JobUrgencyLabel}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T JobKm}" Style="{StaticResource Secondary}"/>
+                                            <TextBox Text="{Binding JobDistance, UpdateSourceTrigger=PropertyChanged}" Width="110" MaxLength="5" AutomationProperties.Name="{d:T JobKm}"/>
+                                        </StackPanel>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding JobDistanceNote}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                    <Button Content="{d:T JobCreate}" Command="{Binding CreateJobCommand}" Style="{StaticResource Primary}"
+                                            IsEnabled="{Binding CanEdit}" HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" IsEnabled="{Binding HasSave}">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T JobOffersTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
+                                    <ItemsControl ItemsSource="{Binding JobOffers}"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- 18 Recruits -->
+                <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=18}"><d:BulkList DataContext="{Binding Pages[7]}"/></Border>
 
                 <!-- 0 Dashboard -->
                 <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=0}">
@@ -663,6 +732,111 @@
                                                 IsEnabled="{Binding CanEdit}" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
                                     </WrapPanel>
                                     <TextBlock Text="{Binding TeleportNote}" Foreground="{DynamicResource Warning}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" IsEnabled="{Binding HasSave}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T MapTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{d:T MapText}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                    <Grid>
+                                    <!-- Dark in both themes, like the map in the game. -->
+                                    <ScrollViewer x:Name="MapView" MaxHeight="660" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                                  PreviewMouseWheel="MapView_Wheel">
+                                        <Grid Width="640" Height="{Binding MapHeight}" Background="#1B1F24" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                            <Grid.LayoutTransform>
+                                                <ScaleTransform ScaleX="{Binding MapZoom}" ScaleY="{Binding MapZoom}"/>
+                                            </Grid.LayoutTransform>
+                                            <Path Data="{Binding MapRoads}" Stroke="#8C949E" StrokeThickness="{Binding MapLine}" IsHitTestVisible="False"/>
+                                            <ItemsControl ItemsSource="{Binding MapCountries}" IsHitTestVisible="False">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><Canvas/></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemContainerStyle>
+                                                    <Style TargetType="ContentPresenter">
+                                                        <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                                                        <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                                                    </Style>
+                                                </ItemsControl.ItemContainerStyle>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Name}" Foreground="#FFFFFF" Opacity="0.55" FontSize="10" FontWeight="Bold" RenderTransformOrigin="0.5,0.5">
+                                                            <TextBlock.RenderTransform>
+                                                                <ScaleTransform ScaleX="{Binding DataContext.MapDetail, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                                ScaleY="{Binding DataContext.MapDetail, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                                            </TextBlock.RenderTransform>
+                                                        </TextBlock>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <ItemsControl>
+                                                <ItemsControl.Style>
+                                                    <Style TargetType="ItemsControl">
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsVisible" Value="True">
+                                                                <Setter Property="ItemsSource" Value="{Binding MapPoints}"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ItemsControl.Style>
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><Canvas/></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemContainerStyle>
+                                                    <Style TargetType="ContentPresenter">
+                                                        <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                                                        <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                                                    </Style>
+                                                </ItemsControl.ItemContainerStyle>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Button Width="8" Height="8" MinWidth="0" MinHeight="0" Padding="0" Cursor="Hand" ToolTip="{Binding Name}" ToolTipService.InitialShowDelay="0"
+                                                                AutomationProperties.Name="{Binding Name}" CommandParameter="{Binding Id}"
+                                                                Command="{Binding DataContext.PickOnMapCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                                                            <Button.RenderTransform>
+                                                                <ScaleTransform CenterX="4" CenterY="4" ScaleX="{Binding DataContext.MapDetail, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                                ScaleY="{Binding DataContext.MapDetail, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                                            </Button.RenderTransform>
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Ellipse Fill="#F08030" Stroke="#1B1F24" StrokeThickness="1" x:Name="dot"/>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter TargetName="dot" Property="Fill" Value="#FFFFFF"/>
+                                                                        </Trigger>
+                                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                            <Setter TargetName="dot" Property="Fill" Value="#FFFFFF"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <Canvas IsHitTestVisible="False">
+                                                <Ellipse Width="16" Height="16" Stroke="#FFFFFF" StrokeThickness="2"
+                                                         Canvas.Left="{Binding MapSelected.X}" Canvas.Top="{Binding MapSelected.Y}">
+                                                    <Ellipse.RenderTransform><TranslateTransform X="-4" Y="-4"/></Ellipse.RenderTransform>
+                                                    <Ellipse.Style>
+                                                        <Style TargetType="Ellipse">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding MapSelected}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Ellipse.Style>
+                                                </Ellipse>
+                                            </Canvas>
+                                        </Grid>
+                                    </ScrollViewer>
+                                        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8">
+                                            <Button Content="+" Width="36" Height="36" MinWidth="0" Padding="0" FontSize="20" Margin="0,0,0,4" Click="MapZoomIn_Click"
+                                                    AutomationProperties.Name="{d:T MapZoomIn}" ToolTip="{d:T MapZoomIn}"/>
+                                            <Button Content="−" Width="36" Height="36" MinWidth="0" Padding="0" FontSize="20" Click="MapZoomOut_Click"
+                                                    AutomationProperties.Name="{d:T MapZoomOut}" ToolTip="{d:T MapZoomOut}"/>
+                                        </StackPanel>
+                                    </Grid>
                                 </StackPanel>
                             </Border>
                             <TextBlock Text="{d:T PositionHint}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>

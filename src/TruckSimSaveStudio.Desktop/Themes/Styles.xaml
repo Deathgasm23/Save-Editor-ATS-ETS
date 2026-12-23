@@ -134,41 +134,6 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
-    <!-- The orange buttons of the quick actions bar. -->
-    <Style x:Key="QuickBar" TargetType="Button">
-        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
-        <Setter Property="Margin" Value="0,0,0,4"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="Face" Background="{DynamicResource Accent}" CornerRadius="8" Padding="4,10"
-                            BorderThickness="2" BorderBrush="Transparent">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="{TemplateBinding Tag}" FontFamily="{StaticResource IconFont}" FontSize="24"
-                                       HorizontalAlignment="Center"/>
-                            <TextBlock Text="{TemplateBinding Content}" FontSize="12" FontWeight="SemiBold" Margin="0,4,0,0"
-                                       TextAlignment="Center" TextWrapping="Wrap"/>
-                        </StackPanel>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Face" Property="Background" Value="{DynamicResource AccentHover}"/>
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Face" Property="Opacity" Value="0.85"/>
-                        </Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource TextPrimary}"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Face" Property="Opacity" Value="0.45"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
     <!-- Minimize, maximize and close on the orange title bar. -->
     <Style x:Key="Caption" TargetType="Button">
         <Setter Property="Width" Value="46"/>

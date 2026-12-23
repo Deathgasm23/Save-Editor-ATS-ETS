@@ -87,6 +87,12 @@ try
         .Distinct()
         .Order(StringComparer.Ordinal));
 
+    // The roads the game draws on its own map, as straight pieces: enough for an overview of a whole continent.
+    lines.AddRange(map.MapItems.Values.OfType<Road>()
+        .Where(r => r.ShowInUiMap && !r.Secret && r.Node is not null && r.ForwardNode is not null)
+        .Select(r => (A: r.Node.Position, B: ((Node)r.ForwardNode).Position))
+        .Select(r => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"R {r.A.X:F0} {r.A.Z:F0} {r.B.X:F0} {r.B.Z:F0}")));
+
     File.WriteAllLines(args[2] + ".tmp", lines);
     File.Move(args[2] + ".tmp", args[2], overwrite: true);
     Console.WriteLine(lines.Count);

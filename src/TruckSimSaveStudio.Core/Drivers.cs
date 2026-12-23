@@ -88,6 +88,94 @@ public static class Drivers
         return true;
     }
 
+    private static readonly string[] PlayerArrays = ["driver_flags", "driver_readiness_timer", "driver_undrivable_truck_timers"];
+
+    /// <summary>The drivers the recruitment agencies offer right now.</summary>
+    public static IReadOnlyList<Driver> Available(SiiDocument document) =>
+    [
+        .. document.Single("economy").ArrayOrEmpty("drivers_offer")
+            .Select(document.Find)
+            .Where(u => u?.Type == "driver_ai")
+            .Select(u => Describe(u!, []))
+    ];
+
+    /// <summary>Takes an offered driver into a free place of an owned garage. Null if the garage has none.</summary>
+    public static bool? Hire(SiiDocument document, string driverId, string garageId)
+    {
+        var driver = Unit(document, driverId);
+        var economy = document.Single("economy");
+        var offered = economy.GetArray("drivers_offer").ToList();
+        if (!offered.Contains(driverId))
+            return false; // already hired, or no longer offered
+        var garage = document.Find(garageId) is { Type: "garage" } g
+            ? g
+            : throw new InvalidDataException($"Garage '{garageId}' is not in the save.");
+        var slots = garage.GetArray("drivers").ToList();
+        var free = slots.IndexOf("null");
+        if (free < 0)
+            return null;
+
+        var player = document.Single("player");
+        var hired = player.GetArray("drivers").ToList();
+        foreach (var key in PlayerArrays.Where(k => player.Get(k) is not null))
+        {
+            var values = player.GetArray(key).ToList();
+            if (values.Count != hired.Count)
+                throw new InvalidDataException($"The player list '{key}' does not match the drivers.");
+            values.Add("0");
+            player.SetArray(key, values);
+        }
+        hired.Add(driverId);
+        player.SetArray("drivers", hired);
+        offered.Remove(driverId);
+        economy.SetArray("drivers_offer", offered);
+        slots[free] = driverId;
+        garage.SetArray("drivers", slots);
+        var city = garageId["garage.".Length..];
+        driver.Change("hometown", city);
+        driver.Change("current_city", city);
+        return true;
+    }
+
+    /// <summary>Sends a hired driver back to the agencies. The truck stays in its garage place.</summary>
+    public static bool Fire(SiiDocument document, string driverId)
+    {
+        var driver = Unit(document, driverId);
+        var player = document.Single("player");
+        var hired = player.GetArray("drivers").ToList();
+        var at = hired.IndexOf(driverId);
+        if (at < 0)
+            return false;
+        foreach (var key in PlayerArrays.Where(k => player.Get(k) is not null))
+        {
+            var values = player.GetArray(key).ToList();
+            if (values.Count != hired.Count)
+                throw new InvalidDataException($"The player list '{key}' does not match the drivers.");
+            values.RemoveAt(at);
+            player.SetArray(key, values);
+        }
+        hired.RemoveAt(at);
+        player.SetArray("drivers", hired);
+        foreach (var garage in document.Units.Where(u => u.Type == "garage"))
+        {
+            var slots = garage.ArrayOrEmpty("drivers").ToList();
+            var slot = slots.IndexOf(driverId);
+            if (slot < 0)
+                continue;
+            slots[slot] = "null";
+            garage.SetArray("drivers", slots);
+        }
+        var economy = document.Single("economy");
+        var offered = economy.GetArray("drivers_offer").ToList();
+        offered.Add(driverId);
+        economy.SetArray("drivers_offer", offered);
+        driver.Change("hometown", "\"\"");
+        driver.Change("current_city", "\"\"");
+        driver.Change("state", "1"); // as the offered drivers are
+        driver.Change("on_duty_timer", "0");
+        return true;
+    }
+
     private static Driver Describe(SiiUnit unit, List<SiiUnit> garages)
     {
         var garage = "";

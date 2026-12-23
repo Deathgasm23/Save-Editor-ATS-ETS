@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0
+- Create a job: choose the companies, the cargo and the urgency.
+- Hire and dismiss drivers.
+- Teleport by clicking a city on a map that shows the roads and countries of your game, with zoom buttons and the mouse wheel; hovering a dot shows the city name.
+- Copy controls, game settings and shifter layouts from one profile to another, with a backup.
+- Removed the quick actions bar on the left; the same actions stay on each list.
+
 ## 1.2.0
 - New look: orange and cream, own title bar with a light/dark switch, quick actions on the left, navigation and Save on the right.
 - Cities: garage, dealer and recruitment agency columns, separate filters, a garage and a driven-truck summary, buying the garages of the ticked cities.
