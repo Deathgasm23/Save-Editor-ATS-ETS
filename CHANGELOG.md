@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.4
+- The profile cards on the start screen also show the folder name.
+
 ## 1.1.3
 - Teleport a truck (with its attached trailer) to the service station of a city.
 - Fixed: on game version 1.62 the truck position and the current truck are read from the right record of the save (the position used to come from an outdated field).

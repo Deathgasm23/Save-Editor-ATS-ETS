@@ -256,6 +256,7 @@
                                                                Foreground="{DynamicResource Accent}"/>
                                                     <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" Margin="0,8,0,0"
                                                                TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Folder, Mode=OneWay}" Style="{StaticResource Secondary}"/>
                                                     <TextBlock Text="{Binding Game}" Style="{StaticResource Secondary}"/>
                                                     <TextBlock Text="{Binding Details}" Style="{StaticResource Secondary}" Margin="0,6,0,0"/>
                                                     <TextBlock Text="{d:T SteamCloud}" Style="{StaticResource Secondary}"

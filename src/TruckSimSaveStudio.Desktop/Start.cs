@@ -8,9 +8,10 @@ namespace TruckSimSaveStudio.Desktop;
 public sealed record ProfileCard(string Game, Profile Profile, int Saves, DateTime? LastSaved)
 {
     public string Name => Profile.Name;
+    public string Folder => System.IO.Path.GetFileName(Profile.Path); // to find it in Documents
     public bool Cloud => Profile.IsSteamCloud;
     public string Details => LastSaved is { } when ? Loc.Get("ProfileDetails", Saves, when.ToString("g", CultureInfo.CurrentUICulture)) : Loc.Get("ProfileEmpty");
-    public override string ToString() => $"{Name}, {Game}"; // what a screen reader says
+    public override string ToString() => $"{Name}, {Game}, {Folder}"; // what a screen reader says
 }
 
 // The first screen: pick a profile with one click.
