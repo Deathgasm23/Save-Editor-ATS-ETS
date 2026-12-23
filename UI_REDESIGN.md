@@ -1,29 +1,20 @@
-# Redesign interfață
+# Redesign interfață (1.2.0, după imaginea de referință)
 
 ## Structură
-- Bară laterală cu grupuri (restrângere la iconițe, stare păstrată), bară de lucru (joc, profil, salvare, reîmprospătare, modificări nesalvate, renunță, salvează), bară de stare.
-- Teme: `Themes/Dark.xaml`, `Themes/Light.xaml` (culori) și `Themes/Styles.xaml` (carduri, titluri, statistici). Controalele de bază sunt cele Fluent din WPF. Tema se schimbă fără restart.
-- Iconițe: Segoe Fluent Icons. Font: Segoe UI Variable.
-- Toate listele folosesc același șablon (`BulkList.xaml`): statistici, căutare, filtru, selecție în masă, tabel virtualizat, bară de acțiuni afișată doar când există selecție.
+- Bară de titlu proprie (WindowChrome), portocalie: mutare, redimensionare și maximizare rămân ale Windows.
+- Bară de lucru: ETS2/ATS, profil, salvare, deschide folderul jocului, reîmprospătare.
+- Stânga: Vizitează, Cumpără, Extinde maxim, Repară, Alimentează, Descoperă 100%. Lucrează doar pe elementele bifate; fără bife deschid lista potrivită.
+- Dreapta: navigare grupată, joc/profil/salvare, modificări nesalvate, Renunță și Salvează.
+- Teme: `Themes/Light.xaml` (crem, implicită) și `Themes/Dark.xaml` (închisă, din Setări).
+- Toate listele folosesc `BulkList.xaml`: căutare, filtre, resetare, selecție, acțiuni active doar cu bife, tabel virtualizat.
+- Orașe: carduri Garaje și Camion condus, procent de hartă și orașe vizitate, coloane garaj / reprezentanță / agenție.
 
-## Pagini
-Panou principal, Salvări și backup, Acțiuni rapide, Jucător, Șoferi, Descoperirea hărții, Orașe, Garaje, Reprezentanțe, Agenții, Trasee GPS, Poziția camionului, Convoi, Camioane, Remorci, Setări/Despre.
-
-## Decizii
-- Bara de titlu este cea nativă Windows (cu joc și profil în titlu): maximizarea, redimensionarea și snap layouts rămân intacte.
-- Nu există pagini pentru funcții neimplementate (piețe de marfă, vopsea, editor avansat, centru de compatibilitate).
-
-## Capturi
-Capturile nu sunt incluse în depozit.
-
-## Nefăcut din specificație
-Bară de titlu proprie, ascundere coloane, filtre avansate combinate, progres pe pași la salvare (există doar indicatorul de activitate), carduri pentru abilitățile jucătorului, editare direct în tabel.
+## Diferențe față de specificație (nefăcute)
+- Poze de garaj și camion: nu există asset-uri aprobate, sunt pictograme.
+- Steaguri de țară, coloana „Discovered” pe oraș (salvarea nu are această informație), filtru DLC/Mod.
+- Piețe de marfă, Paint Studio, editor avansat, centru de compatibilitate, angajare/concediere șoferi: funcțiile nu există, deci nu au pagini.
+- Paginile din afara listei de orașe au primit tema și cadrul, nu și un layout nou (Jucător, Skills și Economy rămân o singură pagină; dialogurile au doar culorile noi).
+- Progres pe pași la salvare.
 
 ## Neverificat
-DPI 125–200%, rezoluții peste 1400×860, cititor de ecran real, navigare completă din tastatură.
-
-## Adăugat în a doua rundă
-- Ecran de început cu profilurile; acțiuni frecvente pe panoul principal.
-- Șoferi, camioane, remorci și garaje ca și carduri, cu panou de detalii și acțiuni pentru un singur element; tabelul rămâne disponibil.
-- Fereastră de revizuire înaintea salvării, dialoguri proprii, notificări, grupuri pliabile, trecere lină între pagini (oprită dacă Windows are animațiile dezactivate).
-- Limită: cardurile nu sunt virtualizate (cel mult câteva sute de garaje).
+DPI 125–200%, 1920×1080 și peste, maximizare, tema închisă, cititor de ecran, tastatură. Snap layouts din butonul de maximizare (Windows 11) probabil nu mai apar cu bara proprie.

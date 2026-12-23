@@ -21,8 +21,8 @@ internal static class TitleBar
         var handle = new WindowInteropHelper(window).Handle;
         if (handle == IntPtr.Zero)
             return;
-        Set(handle, CaptionColor, "SidebarBackground");
-        Set(handle, TextColor, "TextPrimary");
+        Set(handle, CaptionColor, "HeaderBar");
+        Set(handle, TextColor, "OnHeader");
     }
 
     private static void Set(IntPtr handle, int attribute, string brush)

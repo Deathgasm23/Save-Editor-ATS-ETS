@@ -285,4 +285,39 @@
   <data name="ScanBackground" xml:space="preserve"><value>Se citește harta jocului în fundal (un minut-două). Poți lucra în continuare.</value></data>
   <data name="ScanDone" xml:space="preserve"><value>Harta este gata.</value></data>
   <data name="Later" xml:space="preserve"><value>Mai târziu</value></data>
+  <data name="Subtitle" xml:space="preserve"><value>Editor de salvări pentru Euro Truck Simulator 2 și American Truck Simulator</value></data>
+  <data name="Minimize" xml:space="preserve"><value>Minimizează</value></data>
+  <data name="Maximize" xml:space="preserve"><value>Maximizează sau restaurează</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Deschide folderul jocului</value></data>
+  <data name="QbVisit" xml:space="preserve"><value>Vizitează</value></data>
+  <data name="QbVisitTip" xml:space="preserve"><value>Marchează orașele selectate ca vizitate</value></data>
+  <data name="QbBuy" xml:space="preserve"><value>Cumpără</value></data>
+  <data name="QbBuyTip" xml:space="preserve"><value>Cumpără garajele selectate</value></data>
+  <data name="QbMaxUpgrade" xml:space="preserve"><value>Extinde maxim</value></data>
+  <data name="QbMaxUpgradeTip" xml:space="preserve"><value>Extinde la maximum garajele selectate</value></data>
+  <data name="QbRepair" xml:space="preserve"><value>Repară</value></data>
+  <data name="QbRepairTip" xml:space="preserve"><value>Repară camioanele selectate, sau remorcile pe pagina de remorci</value></data>
+  <data name="QbRefill" xml:space="preserve"><value>Alimentează</value></data>
+  <data name="QbRefillTip" xml:space="preserve"><value>Alimentează camioanele selectate</value></data>
+  <data name="QbDiscover" xml:space="preserve"><value>Descoperă 100%</value></data>
+  <data name="QbDiscoverTip" xml:space="preserve"><value>Deschide descoperirea hărții</value></data>
+  <data name="SelectFirst" xml:space="preserve"><value>Bifează mai întâi elementele, apoi apasă din nou butonul.</value></data>
+  <data name="CurrentGame" xml:space="preserve"><value>Joc:</value></data>
+  <data name="CurrentTruck" xml:space="preserve"><value>Camion (condus)</value></data>
+  <data name="NoTruck" xml:space="preserve"><value>În această salvare nu conduci niciun camion.</value></data>
+  <data name="GarageOverview" xml:space="preserve"><value>Garaje</value></data>
+  <data name="OwnedGarages" xml:space="preserve"><value>Garaje deținute</value></data>
+  <data name="GarageSlots" xml:space="preserve"><value>Locuri de camion</value></data>
+  <data name="OccupiedSlots" xml:space="preserve"><value>Locuri ocupate</value></data>
+  <data name="BuyCityGarages" xml:space="preserve"><value>Cumpără garajele lor</value></data>
+  <data name="QaRepairTrucks" xml:space="preserve"><value>Repară toate camioanele</value></data>
+  <data name="Yes" xml:space="preserve"><value>Da</value></data>
+  <data name="No" xml:space="preserve"><value>Nu</value></data>
+  <data name="CityGarage" xml:space="preserve"><value>Garaj în oraș</value></data>
+  <data name="Dealer" xml:space="preserve"><value>Reprezentanță</value></data>
+  <data name="Agency" xml:space="preserve"><value>Agenție de recrutare</value></data>
+  <data name="ResetFilters" xml:space="preserve"><value>Resetează filtrele</value></data>
+  <data name="MapDiscoveryPct" xml:space="preserve"><value>Hartă descoperită:</value></data>
+  <data name="VisitedCitiesLabel" xml:space="preserve"><value>Orașe vizitate:</value></data>
+  <data name="ToggleTheme" xml:space="preserve"><value>Temă deschisă sau închisă</value></data>
 </root>

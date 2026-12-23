@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+- New look: orange and cream, own title bar with a light/dark switch, quick actions on the left, navigation and Save on the right.
+- Cities: garage, dealer and recruitment agency columns, separate filters, a garage and a driven-truck summary, buying the garages of the ticked cities.
+- Every list opens as a table; filters can be reset.
+
 ## 1.1.5
 - A new version is announced by a floating notice with an update button, at start and every half hour.
 - Fixed: the check made at start was silently dropped while a save was loading.

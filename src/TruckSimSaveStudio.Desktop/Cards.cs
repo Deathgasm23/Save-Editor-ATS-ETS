@@ -21,7 +21,7 @@ public sealed partial class ListPage
     public bool CardsShown => HasCards && ShowCards;
     public bool TableShown => !CardsShown;
 
-    [ObservableProperty] private bool _showCards = true;
+    [ObservableProperty] private bool _showCards; // the table is the default
     [ObservableProperty] private Row? _focused;
 
     public IReadOnlyList<Detail> Details => Focused is not { } row ? [] :

@@ -82,3 +82,8 @@
 - **PASS pe o copie de salvare reală:** camionul condus și un camion liber mutați cu remorca; remorca rămâne la aceeași distanță; camioanele cu șofer angajat sunt refuzate.
 - **PASS în joc (confirmat de utilizator):** după teleportare camionul apare la service-ul ales.
 - **PENDING:** remorca în joc și alegerea altui camion decât cel condus.
+
+## Redesign (1.2.0)
+- **PASS automat:** 54 de teste trec, unul sărit.
+- **PASS în aplicație (fără scriere pe disc):** pornire la 1500×900 și 1280×720; Orașe, Garaje, Camioane, Panou principal, Teleportare; butonul „Vizitează” fără bife deschide lista, cu „Selectează tot” marchează orașele în memorie.
+- **PENDING:** celelalte butoane din stânga, o salvare prin noua interfață, „Deschide folderul”, butoanele ferestrei, DPI, tema închisă.

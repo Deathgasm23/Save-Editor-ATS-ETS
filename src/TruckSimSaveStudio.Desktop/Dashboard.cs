@@ -17,6 +17,10 @@ public sealed partial class MainViewModel
     [ObservableProperty] private IReadOnlyList<Stat> _fleetCondition = [];
     [ObservableProperty] private IReadOnlyList<Stat> _discovery = [];
     [ObservableProperty] private IReadOnlyList<Stat> _exploration = [];
+    [ObservableProperty] private IReadOnlyList<Detail> _garageSummary = [];
+    [ObservableProperty] private VehicleRow? _drivenTruck;
+    [ObservableProperty] private string _mapProgress = "—";
+    [ObservableProperty] private string _visitedProgress = "—";
 
     private static Stat Progress(string key, int done, int total, string action = "") => new(
         Loc.Get(key), total == 0 ? "—" : $"{(double)done / total:P2}",
@@ -27,6 +31,9 @@ public sealed partial class MainViewModel
         if (_save is not { } save)
         {
             Overview = Exploration = FleetCondition = Discovery = [];
+            GarageSummary = [];
+            DrivenTruck = null;
+            MapProgress = VisitedProgress = "—";
             return;
         }
         var document = save.Document;
@@ -90,7 +97,19 @@ public sealed partial class MainViewModel
         ];
 
         var freeSlots = owned.Sum(g => g.Slots - g.Trucks);
-        Pages[CitiesPage].Stats = [Progress("Visited", visited, cities.Count)];
+        var slots = owned.Sum(g => g.Slots);
+        GarageSummary =
+        [
+            new(Loc.Get("OwnedGarages"), $"{owned.Count:N0} / {garages.Count:N0}"),
+            new(Loc.Get("GarageSlots"), $"{slots:N0}"),
+            new(Loc.Get("OccupiedSlots"), $"{slots - freeSlots:N0}"),
+            new(Loc.Get("FreeSlots"), $"{freeSlots:N0}"),
+        ];
+        DrivenTruck = Pages[TrucksPage].View?.SourceCollection.Cast<Row>().Select(r => r.Data).OfType<VehicleRow>()
+            .FirstOrDefault(v => v.Current);
+        MapProgress = HasMap ? Discovery[1].Value : "—";
+        VisitedProgress = $"{visited:N0} / {cities.Count:N0}";
+        Pages[CitiesPage].Stats = []; // shown beside the page title
         Pages[GaragesPage].Stats =
         [
             new(Loc.Get("Owned"), $"{owned.Count:N0}", Loc.Get("OfTotal", owned.Count, garages.Count)),

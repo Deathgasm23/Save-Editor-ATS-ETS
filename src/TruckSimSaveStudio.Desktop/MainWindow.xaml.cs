@@ -41,6 +41,16 @@ public partial class MainWindow : Window
         };
     }
 
+    // Through the list in Settings, so both stay in step and the choice is saved.
+    private void ToggleTheme(object sender, RoutedEventArgs e) => ThemeBox.SelectedIndex = 1 - ThemeBox.SelectedIndex;
+
+    private void Minimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void ToggleMaximize(object sender, RoutedEventArgs e) =>
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    private void CloseWindow(object sender, RoutedEventArgs e) => Close();
+
     // Off when Windows is set to show no animations.
     private void FadeIn()
     {
@@ -110,6 +120,16 @@ public sealed class HasText : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         value is string { Length: > 0 } ? Visibility.Visible : Visibility.Collapsed;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>Visible only while there is nothing to show.</summary>
+public sealed class HiddenWhenPresent : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is null ? Visibility.Visible : Visibility.Collapsed;
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();

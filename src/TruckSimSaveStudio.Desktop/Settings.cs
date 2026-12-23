@@ -12,7 +12,8 @@ public sealed class Settings
 
     public static Settings Current { get; } = Load();
 
-    public bool Light { get; set; }
+    public bool Dark { get; set; } // the cream theme is the default
+    [System.Text.Json.Serialization.JsonIgnore] public bool Light { get => !Dark; set => Dark = !value; }
     public string Language { get; set; } = "";
     public bool SidebarCollapsed { get; set; }
     public string LastSave { get; set; } = ""; // folder of the last opened save

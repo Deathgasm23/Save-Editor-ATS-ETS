@@ -23,6 +23,38 @@ public sealed record Filter(string Label, Func<object, bool> Match);
 
 public sealed record PageAction(string Label, IRelayCommand Command);
 
+/// <summary>A filter of its own, shown as a labelled dropdown; all of them must match.</summary>
+public sealed partial class Facet : ObservableObject
+{
+    private readonly Filter _all = new(Loc.Get("All"), _ => true);
+
+    public Facet(string label, params Filter[] options)
+    {
+        Label = label;
+        _options = [_all, .. options];
+        _selected = _all;
+    }
+
+    public string Label { get; }
+    public Action? Changed { get; set; }
+    [ObservableProperty] private Filter[] _options;
+    [ObservableProperty] private Filter _selected;
+
+    public bool Matches(object data) => Selected?.Match(data) ?? true;
+
+    public void Reset() => Selected = _all;
+
+    /// <summary>For options that come from the data, such as countries.</summary>
+    public void SetOptions(IEnumerable<Filter> options)
+    {
+        var label = Selected?.Label;
+        Options = [_all, .. options];
+        Selected = Options.FirstOrDefault(f => f.Label == label) ?? _all;
+    }
+
+    partial void OnSelectedChanged(Filter value) => Changed?.Invoke();
+}
+
 /// <summary>A value an action needs: typed, or picked when there are options.</summary>
 public sealed partial class Field(string label, string value = "") : ObservableObject
 {
@@ -55,6 +87,22 @@ public sealed partial class ListPage : ObservableObject
     public Filter[] BaseFilters { get; }
     public List<PageAction> Actions { get; } = [];
     public List<Field> Fields { get; } = [];
+    public List<Facet> Facets { get; } = [];
+
+    public void AddFacet(Facet facet)
+    {
+        facet.Changed = Refresh;
+        Facets.Add(facet);
+    }
+
+    [RelayCommand]
+    private void ResetFilters()
+    {
+        Search = "";
+        Filter = _all;
+        foreach (var facet in Facets)
+            facet.Reset();
+    }
 
     [ObservableProperty] private Filter[] _filters;
     [ObservableProperty] private Filter _filter;
@@ -102,6 +150,7 @@ public sealed partial class ListPage : ObservableObject
 
     private bool Visible(Row row) =>
         (Filter?.Match(row.Data) ?? true)
+        && Facets.All(f => f.Matches(row.Data))
         && (Search.Length == 0 || Columns.Any(c =>
             row.Data.GetType().GetProperty(c.Path)?.GetValue(row.Data)?.ToString()
                 ?.Contains(Search, StringComparison.CurrentCultureIgnoreCase) == true));

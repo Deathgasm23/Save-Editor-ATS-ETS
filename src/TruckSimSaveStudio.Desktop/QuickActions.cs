@@ -32,6 +32,7 @@ public sealed partial class MainViewModel
         Bulk("QaGarages", d => World.BuyAndMaxUpgrade(d, World.Garages(d).Select(g => g.Id))),
         Bulk("QaDriverSkills", d => Drivers.SetSkills(d, Drivers.Hired(d).Select(x => x.Id), DriverSkills.Max)),
         Bulk("QaTrucks", d => RestoreTrucks(d, [.. Fleet.Trucks(d).Select(t => t.Id)])),
+        Bulk("QaRepairTrucks", d => Fleet.RepairTrucks(d, Fleet.Trucks(d).Select(t => t.Id), Repair.Damage)),
         Bulk("QaRefuel", d => Fleet.Refuel(d, Fleet.Trucks(d).Select(t => t.Id), 100)),
         Bulk("QaTrailers", d => Fleet.RepairTrailers(d, Fleet.Trailers(d).Select(t => t.Id), Repair.All)),
         new QuickAction("MaxSkills", () =>

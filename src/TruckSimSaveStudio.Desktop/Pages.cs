@@ -7,7 +7,8 @@ using TruckSimSaveStudio.SiiParser;
 namespace TruckSimSaveStudio.Desktop;
 
 // Flat display rows; property names are the DataGrid column paths.
-public sealed record CityRow(string Name, string Country, bool Visited, int Companies, bool HasGarage, string Id);
+public sealed record CityRow(
+    string Name, string Country, bool Visited, string Garage, string Dealer, string Agency, int Companies, string Id);
 
 public sealed record GarageRow(
     string City, bool Owned, int Status, int Slots, int Trucks, int Drivers, int Trailers, bool Headquarters, bool Maxed);
@@ -36,10 +37,19 @@ public sealed partial class MainViewModel
     {
         var cities = new ListPage(Loc.Get("Cities"),
             [new(Loc.Get("City"), "Name"), new(Loc.Get("Country"), "Country"), new(Loc.Get("Visited"), "Visited"),
-             new(Loc.Get("Companies"), "Companies"), new(Loc.Get("Garage"), "HasGarage"), new("ID", "Id")],
-            [new(Loc.Get("Visited"), r => ((CityRow)r).Visited), new(Loc.Get("Unvisited"), r => !((CityRow)r).Visited)]);
+             new(Loc.Get("CityGarage"), "Garage"), new(Loc.Get("Dealer"), "Dealer"), new(Loc.Get("Agency"), "Agency"),
+             new(Loc.Get("Companies"), "Companies")],
+            []);
+        cities.AddFacet(new Facet(Loc.Get("Country")));
+        cities.AddFacet(new Facet(Loc.Get("Visited"),
+            new(Loc.Get("Yes"), r => ((CityRow)r).Visited), new(Loc.Get("No"), r => !((CityRow)r).Visited)));
+        cities.AddFacet(new Facet(Loc.Get("CityGarage"),
+            new(Loc.Get("Owned"), r => ((CityRow)r).Garage.StartsWith('✓')),
+            new(Loc.Get("Unowned"), r => ((CityRow)r).Garage.StartsWith('✗'))));
         Add(cities, "Visit", (d, ids) => World.SetVisited(d, ids, true));
         Add(cities, "Unvisit", (d, ids) => World.SetVisited(d, ids, false));
+        Add(cities, "BuyCityGarages", (d, ids) =>
+            World.Buy(d, ids.Select(city => "garage." + city).Where(id => d.Find(id) is not null)));
 
         var garages = new ListPage(Loc.Get("Garages"),
             [new(Loc.Get("City"), "City"), new(Loc.Get("Owned"), "Owned"), new(Loc.Get("Capacity"), "Slots"),
@@ -190,8 +200,7 @@ public sealed partial class MainViewModel
         foreach (var page in Pages)
             page.EmptyText = Loc.Get("NoItems");
 
-        Pages[CitiesPage].Show(World.Cities(document).Select(c =>
-            (c.Id, (object)new CityRow(CityName(c.Id), Country(c.Id), c.Visited, c.Companies, c.HasGarage, c.Id))));
+        FillCities(document);
         Pages[GaragesPage].Show(World.Garages(document).Select(g =>
             (g.Id, (object)new GarageRow(CityName(g.City), g.Owned, g.Status, g.Slots, g.Trucks, g.Drivers, g.Trailers,
                 g.IsHeadquarters, g.Maxed))));
@@ -203,6 +212,27 @@ public sealed partial class MainViewModel
         RefreshGps();
         RefreshPosition();
         RefreshTeleport();
+    }
+
+    private void FillCities(SiiDocument document)
+    {
+        var page = Pages[CitiesPage];
+        var garages = World.Garages(document).ToDictionary(g => g.City);
+        var dealerCities = HasMap ? _map!.Dealers.Select(d => d.City).ToHashSet() : [];
+        var agencyCities = HasMap ? _map!.Agencies.ToHashSet() : [];
+        var dealers = GameMap.Unlocked(document, GameMap.Dealers);
+        var agencies = GameMap.Unlocked(document, GameMap.Agencies);
+        // A dash: the city has none, or the map has not been read yet.
+        string Place(bool exists, bool found) => !exists ? "—" : found ? "✓ " + Loc.Get("Discovered") : "✗ " + Loc.Get("Undiscovered");
+        var rows = World.Cities(document).Select(c => new CityRow(
+            CityName(c.Id), Country(c.Id), c.Visited,
+            !garages.TryGetValue(c.Id, out var g) ? "—"
+                : g.Owned ? $"✓ {Loc.Get("Owned")} ({g.Trucks}/{g.Slots})" : "✗ " + Loc.Get("Unowned"),
+            Place(dealerCities.Contains(c.Id), dealers.Contains(c.Id)),
+            Place(agencyCities.Contains(c.Id), agencies.Contains(c.Id)), c.Companies, c.Id)).ToList();
+        page.Facets[0].SetOptions(rows.Select(r => r.Country).Where(n => n.Length > 0).Distinct().Order()
+            .Select(name => new Filter(name, r => ((CityRow)r).Country == name)));
+        page.Show(rows.Select(r => (r.Id, (object)r)));
     }
 
     private void FillDrivers(SiiDocument document)

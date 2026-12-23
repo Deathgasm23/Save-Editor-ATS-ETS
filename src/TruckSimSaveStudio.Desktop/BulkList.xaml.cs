@@ -7,6 +7,7 @@ namespace TruckSimSaveStudio.Desktop;
 public partial class BulkList : UserControl
 {
     private static readonly IValueConverter Marks = new BoolMark();
+    private static readonly IValueConverter IsGood = new GoodMark();
 
     public BulkList()
     {
@@ -41,8 +42,18 @@ public partial class BulkList : UserControl
                 Header = column.Header,
                 Binding = new Binding($"Data.{column.Path}") { StringFormat = column.Format, Mode = BindingMode.OneWay, Converter = Marks },
                 SortMemberPath = $"Data.{column.Path}",
-                ElementStyle = text,
+                ElementStyle = Colored(text, $"Data.{column.Path}"),
             });
+    }
+
+    // A value that starts with a tick is good news and is shown in green.
+    private static Style Colored(Style basedOn, string path)
+    {
+        var style = new Style(typeof(TextBlock), basedOn);
+        var good = new DataTrigger { Binding = new Binding(path) { Converter = IsGood }, Value = true };
+        good.Setters.Add(new Setter(TextBlock.ForegroundProperty, new DynamicResourceExtension("Success")));
+        style.Triggers.Add(good);
+        return style;
     }
 
     private void CheckHighlighted(object sender, RoutedEventArgs e) => Highlighted(true);
@@ -57,7 +68,7 @@ public partial class BulkList : UserControl
 internal sealed class BoolMark : IValueConverter
 {
     public object? Convert(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
-        value is bool flag ? (flag ? "✓" : "") : value;
+        value is bool flag ? (flag ? "✓ " + Loc.Get("Yes") : "—") : value;
 
     public object ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
         throw new NotSupportedException();
@@ -72,5 +83,14 @@ public sealed class AllTrue : IMultiValueConverter
             : Visibility.Collapsed;
 
     public object[] ConvertBack(object value, Type[] targetTypes, object? parameter, System.Globalization.CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+internal sealed class GoodMark : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
+        value is true || value is string s && s.StartsWith('✓');
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
         throw new NotSupportedException();
 }
