@@ -183,6 +183,7 @@ public sealed partial class MainViewModel
             RefreshStats();
             RefreshGps();
             RefreshPosition();
+            RefreshTeleport();
             return;
         }
         var document = save.Document;
@@ -201,6 +202,7 @@ public sealed partial class MainViewModel
         RefreshStats();
         RefreshGps();
         RefreshPosition();
+        RefreshTeleport();
     }
 
     private void FillDrivers(SiiDocument document)

@@ -195,7 +195,7 @@
   <data name="GpsNoPoints" xml:space="preserve"><value>Salvarea nu are puncte de traseu. Pune câteva pe harta din joc și salvează.</value></data>
   <data name="GpsWrongGame" xml:space="preserve"><value>Traseul este pentru celălalt joc.</value></data>
   <data name="ConfirmDeleteRoute" xml:space="preserve"><value>Ștergi traseul „{0}” din bibliotecă? Nu se poate anula.</value></data>
-  <data name="Position" xml:space="preserve"><value>Poziția camionului</value></data>
+  <data name="Position" xml:space="preserve"><value>Teleportare</value></data>
   <data name="PositionHint" xml:space="preserve"><value>Păstrează locurile unde a stat camionul și mută-l acolo în altă salvare. Se acceptă doar poziții luate dintr-o salvare. Remorcile vin după camion.</value></data>
   <data name="PositionCurrent" xml:space="preserve"><value>Camionul din salvarea încărcată</value></data>
   <data name="PositionNone" xml:space="preserve"><value>Salvarea nu are poziția camionului. Condu puțin și salvează.</value></data>
@@ -267,9 +267,21 @@
   <data name="HintDealers" xml:space="preserve"><value>Reprezentanțele de camioane descoperite.</value></data>
   <data name="HintAgencies" xml:space="preserve"><value>Agențiile de recrutare descoperite.</value></data>
   <data name="HintGps" xml:space="preserve"><value>Păstrează un traseu și încarcă-l în altă salvare.</value></data>
-  <data name="HintPosition" xml:space="preserve"><value>Unde e camionul tău și mutarea lui în alt loc.</value></data>
+  <data name="HintPosition" xml:space="preserve"><value>Teleportează un camion sau păstrează locuri pentru mai târziu.</value></data>
   <data name="HintConvoy" xml:space="preserve"><value>Același start și traseu pentru toți din convoi.</value></data>
   <data name="HintTrucks" xml:space="preserve"><value>Repară și alimentează; clic pe un camion pentru detalii.</value></data>
   <data name="HintTrailers" xml:space="preserve"><value>Repară remorcile, una sau mai multe odată.</value></data>
   <data name="HintSettings" xml:space="preserve"><value>Temă, limbă și actualizări.</value></data>
+  <data name="TeleportTitle" xml:space="preserve"><value>Teleportare</value></data>
+  <data name="TeleportText" xml:space="preserve"><value>Camionul ajunge la service-ul din oraș, cu tot cu remorca, dacă are una atașată.</value></data>
+  <data name="TeleportTruckLabel" xml:space="preserve"><value>Camion</value></data>
+  <data name="TeleportCityLabel" xml:space="preserve"><value>Oraș (service)</value></data>
+  <data name="TeleportGo" xml:space="preserve"><value>Teleportează</value></data>
+  <data name="TeleportDriven" xml:space="preserve"><value>îl conduci acum</value></data>
+  <data name="TeleportDone" xml:space="preserve"><value>Teleportare: {0} la {1}. Încă nesalvat.</value></data>
+  <data name="TeleportChoose" xml:space="preserve"><value>Alege un camion și un oraș.</value></data>
+  <data name="TeleportNoTruck" xml:space="preserve"><value>În această salvare nu conduci niciun camion, deci nu ai ce muta.</value></data>
+  <data name="TeleportNeedsMap" xml:space="preserve"><value>Lista de orașe vine din hartă. Scaneaz-o din pagina Descoperirea hărții.</value></data>
+  <data name="ScanBackground" xml:space="preserve"><value>Se citește harta jocului în fundal (un minut-două). Poți lucra în continuare.</value></data>
+  <data name="ScanDone" xml:space="preserve"><value>Harta este gata.</value></data>
 </root>

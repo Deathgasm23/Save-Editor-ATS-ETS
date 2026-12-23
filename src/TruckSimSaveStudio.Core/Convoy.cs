@@ -23,7 +23,7 @@ public static class ConvoyPacks
         Validate(pack);
         // Both targets are checked first, so that a save is never left with half a pack.
         if (pack.Route is not null && document.Single("economy").Get("stored_gps_ahead_waypoints") is null
-            || pack.Position is not null && document.Single("player").Get("truck_placement") is null)
+            || pack.Position is not null && !Positions.CanApply(document))
             throw new InvalidDataException("This save cannot take everything in the pack.");
         if (pack.Route is not null)
             Gps.Apply(document, pack.Route);

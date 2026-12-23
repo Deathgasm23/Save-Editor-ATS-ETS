@@ -1,4 +1,4 @@
-<Window x:Class="TruckSimSaveStudio.Desktop.MainWindow"
+﻿<Window x:Class="TruckSimSaveStudio.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="clr-namespace:TruckSimSaveStudio.Desktop"
@@ -179,12 +179,12 @@
                     <WrapPanel IsEnabled="{Binding CanSelect}">
                         <ComboBox ItemsSource="{Binding Games}" SelectedItem="{Binding SelectedGame}" Width="210" Margin="0,0,8,0"
                                   AutomationProperties.Name="{d:T Game}"/>
-                        <ComboBox ItemsSource="{Binding ProfileList}" SelectedItem="{Binding SelectedProfile}" Width="170" Margin="0,0,8,0"
+                        <ComboBox ItemsSource="{Binding ProfileList}" SelectedItem="{Binding SelectedProfile}" MinWidth="170" Margin="0,0,8,0"
                                   AutomationProperties.Name="{d:T Profile}" ToolTip="{d:T Profile}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding Name}"/>
+                                        <TextBlock Text="{Binding Label}"/>
                                         <TextBlock Text="&#xE753;" FontFamily="{StaticResource IconFont}" Margin="8,0,0,0"
                                                    ToolTip="{d:T SteamCloud}"
                                                    Visibility="{Binding IsSteamCloud, Converter={StaticResource Visible}}"/>
@@ -205,7 +205,7 @@
                     BorderThickness="0,1,0,0" Padding="16,7">
                 <DockPanel>
                     <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="160" Height="4" Margin="12,0,0,0"
-                                 Visibility="{Binding IsBusy, Converter={StaticResource Visible}}" AutomationProperties.Name="{d:T Loading}"/>
+                                 Visibility="{Binding IsWorking, Converter={StaticResource Visible}}" AutomationProperties.Name="{d:T Loading}"/>
                     <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Style="{StaticResource Secondary}"/>
                 </DockPanel>
             </Border>
@@ -446,6 +446,27 @@
                 <Border Visibility="{Binding Page, Converter={StaticResource PageIs}, ConverterParameter=14}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+                            <Border Style="{StaticResource Card}" IsEnabled="{Binding HasSave}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T TeleportTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{d:T TeleportText}" Style="{StaticResource Secondary}" Margin="0,0,0,12"/>
+                                    <WrapPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T TeleportTruckLabel}" Style="{StaticResource Secondary}"/>
+                                            <ComboBox ItemsSource="{Binding TeleportTrucks}" SelectedItem="{Binding TeleportTruck}" Width="340"
+                                                      AutomationProperties.Name="{d:T TeleportTruckLabel}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,12,8">
+                                            <TextBlock Text="{d:T TeleportCityLabel}" Style="{StaticResource Secondary}"/>
+                                            <ComboBox ItemsSource="{Binding TeleportCities}" SelectedItem="{Binding TeleportCity}" Width="260"
+                                                      AutomationProperties.Name="{d:T TeleportCityLabel}"/>
+                                        </StackPanel>
+                                        <Button Content="{d:T TeleportGo}" Command="{Binding TeleportNowCommand}" Style="{StaticResource Primary}"
+                                                IsEnabled="{Binding CanEdit}" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding TeleportNote}" Foreground="{DynamicResource Warning}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
                             <TextBlock Text="{d:T PositionHint}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                             <Border Style="{StaticResource Card}" IsEnabled="{Binding HasSave}">
                                 <StackPanel>

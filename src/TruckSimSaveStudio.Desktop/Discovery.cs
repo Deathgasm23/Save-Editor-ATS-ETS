@@ -18,10 +18,21 @@ public sealed partial class MainViewModel
     private MapData? _map;
     private string _mapGame = "";
 
-    [ObservableProperty] private bool _isScanning;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsWorking))] private bool _isScanning;
     [ObservableProperty] private string _mapStatus = "";
 
     public bool HasMap => _map is not null && _mapGame == SelectedGame;
+
+    public bool IsWorking => IsBusy || IsScanning;
+
+    private static Process? _scanner;
+
+    /// <summary>The scanner must not outlive the window: it holds gigabytes and the installer needs its files.</summary>
+    public static void StopScanner()
+    {
+        try { _scanner?.Kill(); }
+        catch (Exception e) when (e is InvalidOperationException or System.ComponentModel.Win32Exception) { } // already gone
+    }
 
     private static string? GameFolder(string game)
     {
@@ -44,10 +55,12 @@ public sealed partial class MainViewModel
 
     private async Task LoadMap(bool rebuild, CancellationToken cancel, bool cachedOnly = false)
     {
+        if (IsScanning)
+            return; // one scan at a time
         var game = SelectedGame;
         var folder = GameFolder(game) ?? throw new DirectoryNotFoundException(Loc.Get("GameNotFound", game));
         var ats = game == Core.Profiles.Games[1];
-        var cache = Path.Combine(MapCache, $"{(ats ? "ats" : "ets2")}-{Fingerprint(folder)}.txt");
+        var cache = Path.Combine(MapCache, $"{(ats ? "ats" : "ets2")}-{Fingerprint(folder)}-s.txt"); // "-s": scans with service stations
         var prefix = ats ? "ats" : "ets2";
         // A scan of an older game version means the game was updated since: scan again without being asked.
         if (cachedOnly && !File.Exists(cache) && !(Directory.Exists(MapCache) && Directory.EnumerateFiles(MapCache, $"{prefix}-*.txt").Any()))
@@ -58,8 +71,11 @@ public sealed partial class MainViewModel
             if (rebuild || !File.Exists(cache))
             {
                 MapStatus = Loc.Get("Scanning", folder);
+                Status = Loc.Get("ScanBackground");
+                RefreshTeleport();
                 Directory.CreateDirectory(MapCache);
                 await RunScanner(folder, ats ? "/map/usa.mbd" : "/map/europe.mbd", cache, cancel);
+                Status = Loc.Get("ScanDone");
             }
             var lines = await File.ReadAllLinesAsync(cache, cancel);
             _map = await Task.Run(() => MapData.Parse(lines), cancel);
@@ -71,6 +87,8 @@ public sealed partial class MainViewModel
             IsScanning = false;
             FillPages();
         }
+        if (game != SelectedGame)
+            await LoadCachedMap(); // the other game was opened while this one was being scanned
     }
 
     private static async Task RunScanner(string folder, string map, string output, CancellationToken cancel)
@@ -85,6 +103,7 @@ public sealed partial class MainViewModel
         foreach (var argument in new[] { folder, map, output })
             start.ArgumentList.Add(argument);
         using var process = Process.Start(start)!;
+        _scanner = process;
         try
         {
             var text = process.StandardOutput.ReadToEndAsync(cancel);
@@ -98,6 +117,7 @@ public sealed partial class MainViewModel
         {
             if (!process.HasExited)
                 process.Kill();
+            _scanner = null;
         }
     }
 

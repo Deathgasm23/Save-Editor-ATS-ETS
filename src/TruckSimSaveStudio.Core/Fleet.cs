@@ -25,14 +25,14 @@ public static class Fleet
     public static IReadOnlyList<Vehicle> Trucks(SiiDocument document)
     {
         var player = document.Single("player");
-        var current = Current(player, "assigned_truck", "my_truck");
+        var current = Driven.Vehicles(document).Truck;
         return [.. player.ArrayOrEmpty("trucks").Select(id => Describe(document, Unit(document, id), TruckParts, current))];
     }
 
     public static IReadOnlyList<Vehicle> Trailers(SiiDocument document)
     {
         var player = document.Single("player");
-        var current = Current(player, "assigned_trailer", "my_trailer");
+        var current = Driven.Vehicles(document).Trailer;
         return
         [
             .. player.ArrayOrEmpty("trailers").Select(id =>
@@ -138,9 +138,6 @@ public static class Fleet
 
     private static string Plate(string? value) =>
         value is null ? "" : Regex.Replace(Profiles.Unescape(value).Split('|')[0], "<[^>]*>", "").Trim('"').Trim();
-
-    private static string? Current(SiiUnit player, string assigned, string own) =>
-        player.Get(assigned) is { } a && a != "null" ? a : player.Get(own);
 
     private static IEnumerable<SiiUnit> Chain(SiiDocument document, string id)
     {

@@ -111,7 +111,11 @@ public sealed partial class MainViewModel : ObservableObject
 
     partial void OnExperienceChanged(string value) => Changed();
 
-    partial void OnIsBusyChanged(bool value) => Changed();
+    partial void OnIsBusyChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsWorking));
+        Changed();
+    }
 
     private void LoadProfiles() => ProfileList = Core.Profiles.Find(Core.Profiles.DocumentsFolder(SelectedGame));
 
@@ -140,10 +144,12 @@ public sealed partial class MainViewModel : ObservableObject
             Settings.Current.Save();
             Show(data);
             CheckGameVersion();
-            await LoadCachedMap();
             FillPages();
             LoadBackups();
         });
+        // Outside Run: a scan takes a minute or more and the save is usable without it.
+        if (_save is not null)
+            await LoadCachedMap();
     }
 
     private void Show(PlayerData data)

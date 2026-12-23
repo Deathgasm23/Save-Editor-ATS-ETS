@@ -27,6 +27,12 @@ public partial class App : Application
             TitleBar.Paint(window);
     }
 
+    protected override void OnExit(ExitEventArgs e)
+    {
+        MainViewModel.StopScanner();
+        base.OnExit(e);
+    }
+
     private void OnError(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         MessageBox.Show(Loc.Get("Error", e.Exception.Message), Loc.Get("Title"), MessageBoxButton.OK, MessageBoxImage.Error);

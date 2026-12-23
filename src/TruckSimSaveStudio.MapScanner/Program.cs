@@ -67,6 +67,20 @@ try
         .Distinct()
         .Order(StringComparer.Ordinal));
 
+    // One service station per city, the nearest to it, with the heading its node has: that is where a truck can stand.
+    string F(float value) => value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+    lines.AddRange(map.MapItems.Values.OfType<Service>()
+        .Where(s => s.ServiceType == ServiceType.ServiceStation && s.Node is not null)
+        .GroupBy(s => CityAt(s.Node.Position))
+        .Select(g =>
+        {
+            var city = cityAreas.First(c => c.Name.ToString() == g.Key).Node.Position;
+            var node = g.MinBy(s => Vector3.DistanceSquared(s.Node.Position, city))!.Node;
+            var (p, q) = (node.Position, node.Rotation);
+            return $"S {g.Key} {F(p.X)} {F(p.Y)} {F(p.Z)} {F(q.W)} {F(q.X)} {F(q.Y)} {F(q.Z)}";
+        })
+        .Order(StringComparer.Ordinal));
+
     lines.AddRange(Units("/def", "city", "city_data").Concat(Units("/def/city", "", "city_data"))
         .Where(u => u.Name.StartsWith("city.", StringComparison.Ordinal))
         .Select(u => $"C {u.Name["city.".Length..]} {Field(u.Body, "country")} {Field(u.Body, "city_name")}")

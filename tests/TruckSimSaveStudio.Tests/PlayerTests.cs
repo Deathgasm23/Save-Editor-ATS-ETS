@@ -34,6 +34,7 @@ public sealed class PlayerTests
     public void Names_are_decoded()
     {
         Assert.Equal("Test", Profiles.DecodeName("54657374"));
+        Assert.Equal("Test (54657374)", new Profile("Test", System.IO.Path.Combine("profiles", "54657374"), false).Label);
         Assert.Equal("Ș 1", Profiles.Unescape("\"\\xc8\\x98 1\""));
     }
 }

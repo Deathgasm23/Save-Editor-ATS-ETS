@@ -16,19 +16,40 @@ public static partial class Positions
     public const string Format = "trucksim-truck-position";
     private const string Nowhere = "(0, 0, 0) (1; 0, 0, 0)";
 
-    /// <summary>Where the truck is, or null if the save holds no position (a fresh start).</summary>
+    /// <summary>Where the truck is, or null if the save holds no position (a fresh start, or no truck).</summary>
     public static TruckPosition? Read(SiiDocument document, string name, string game) =>
-        document.Single("player").Get("truck_placement") is { } placement && placement != Nowhere
+        Current(document) is { } placement && placement != Nowhere
             ? Validate(new TruckPosition(Format, 1, name, game, placement))
             : null;
 
-    /// <summary>Puts the truck there. Trailers are reset, so the game places them behind the truck.</summary>
+    /// <summary>Whether this save has a place where a truck position can be written.</summary>
+    public static bool CanApply(SiiDocument document) => Current(document) is not null;
+
+    /// <summary>
+    /// Puts the truck there. An attached trailer moves with it; in the old fields, trailers are reset so the game
+    /// places them behind the truck.
+    /// </summary>
     public static void Apply(SiiDocument document, TruckPosition position)
     {
         Validate(position);
-        var player = document.Single("player");
-        if (player.Get("truck_placement") is null)
+        if (!CanApply(document))
             throw new InvalidDataException("This save has no truck position.");
+        var player = document.Single("player");
+        if (Driven.Unit(document) is { } unit && Driven.Vehicles(document).Truck is not null)
+        {
+            var before = unit.Get("stored_vehicle_placement")!;
+            if (unit.Get("stored_trailer_placements") is not null)
+            {
+                // Worked out first, so a damaged value leaves the save untouched.
+                var moved = unit.GetArray("stored_trailer_placements")
+                    .Select(t => t == Nowhere || before == Nowhere ? Nowhere : Driven.Follow(t, before, position.Placement))
+                    .ToList();
+                unit.SetArray("stored_trailer_placements", moved);
+            }
+            unit.Set("stored_vehicle_placement", position.Placement);
+        }
+        if (player.Get("truck_placement") is null)
+            return;
         player.Set("truck_placement", position.Placement);
         player.Change("trailer_placement", Nowhere);
         if (player.Get("slave_trailer_placements") is not null)
@@ -37,6 +58,10 @@ public static partial class Positions
             player.SetArray("slave_trailer_placements", [.. Enumerable.Repeat(Nowhere, count)]);
         }
     }
+
+    private static string? Current(SiiDocument document) => Driven.Unit(document) is { } unit
+        ? Driven.Vehicles(document).Truck is null ? null : unit.Get("stored_vehicle_placement")
+        : document.Single("player").Get("truck_placement");
 
     /// <summary>World coordinates in metres: east and south.</summary>
     public static (float X, float Z) Coordinates(TruckPosition position)

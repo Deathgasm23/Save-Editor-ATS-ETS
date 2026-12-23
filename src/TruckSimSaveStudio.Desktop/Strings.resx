@@ -195,7 +195,7 @@
   <data name="GpsNoPoints" xml:space="preserve"><value>This save has no waypoints. Place some on the in-game map and save the game.</value></data>
   <data name="GpsWrongGame" xml:space="preserve"><value>This route is for the other game.</value></data>
   <data name="ConfirmDeleteRoute" xml:space="preserve"><value>Delete the route &quot;{0}&quot; from the library? This cannot be undone.</value></data>
-  <data name="Position" xml:space="preserve"><value>Truck position</value></data>
+  <data name="Position" xml:space="preserve"><value>Teleport</value></data>
   <data name="PositionHint" xml:space="preserve"><value>Keep the places where your truck stood and move it there in another save. Only places taken from a save are accepted. Trailers follow the truck.</value></data>
   <data name="PositionCurrent" xml:space="preserve"><value>Truck in the loaded save</value></data>
   <data name="PositionNone" xml:space="preserve"><value>This save has no truck position. Drive a little and save the game.</value></data>
@@ -267,9 +267,21 @@
   <data name="HintDealers" xml:space="preserve"><value>Truck dealers you have found.</value></data>
   <data name="HintAgencies" xml:space="preserve"><value>Recruitment agencies you have found.</value></data>
   <data name="HintGps" xml:space="preserve"><value>Save a route and load it in another save.</value></data>
-  <data name="HintPosition" xml:space="preserve"><value>Where your truck is, and moving it elsewhere.</value></data>
+  <data name="HintPosition" xml:space="preserve"><value>Teleport a truck, or keep places to reuse.</value></data>
   <data name="HintConvoy" xml:space="preserve"><value>The same start and route for everyone in the convoy.</value></data>
   <data name="HintTrucks" xml:space="preserve"><value>Repair and refuel; click a truck for its details.</value></data>
   <data name="HintTrailers" xml:space="preserve"><value>Repair trailers, one or many at once.</value></data>
   <data name="HintSettings" xml:space="preserve"><value>Theme, language and updates.</value></data>
+  <data name="TeleportTitle" xml:space="preserve"><value>Teleport</value></data>
+  <data name="TeleportText" xml:space="preserve"><value>The truck goes to the service station of the city, with its trailer if one is attached.</value></data>
+  <data name="TeleportTruckLabel" xml:space="preserve"><value>Truck</value></data>
+  <data name="TeleportCityLabel" xml:space="preserve"><value>City (service station)</value></data>
+  <data name="TeleportGo" xml:space="preserve"><value>Teleport</value></data>
+  <data name="TeleportDriven" xml:space="preserve"><value>you are driving it</value></data>
+  <data name="TeleportDone" xml:space="preserve"><value>Teleport: {0} to {1}. Not saved yet.</value></data>
+  <data name="TeleportChoose" xml:space="preserve"><value>Choose a truck and a city.</value></data>
+  <data name="TeleportNoTruck" xml:space="preserve"><value>This save has no truck you are driving, so there is nothing to move.</value></data>
+  <data name="TeleportNeedsMap" xml:space="preserve"><value>The list of cities comes from the map. Scan it on the Map discovery page.</value></data>
+  <data name="ScanBackground" xml:space="preserve"><value>Reading the map of the game in the background (a minute or two). You can keep working.</value></data>
+  <data name="ScanDone" xml:space="preserve"><value>The map is ready.</value></data>
 </root>

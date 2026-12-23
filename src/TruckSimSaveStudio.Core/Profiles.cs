@@ -5,7 +5,10 @@ namespace TruckSimSaveStudio.Core;
 
 public sealed record Profile(string Name, string Path, bool IsSteamCloud)
 {
-    public override string ToString() => Name;
+    /// <summary>The name with its folder, which tells profiles of the same name apart.</summary>
+    public string Label => System.IO.Path.GetFileName(Path) is var folder && folder != Name ? $"{Name} ({folder})" : Name;
+
+    public override string ToString() => Label;
 }
 
 public sealed record SaveSlot(string Name, string Path, DateTime Modified)

@@ -76,3 +76,9 @@
 - **PASS automat:** 47 de teste trec, unul sărit.
 - **PASS pe acest PC:** instalare într-un folder de probă, instalare peste aplicația deschisă (se închide și repornește), dezinstalare, căutarea actualizării pe GitHub fără lansări, rescanarea hărții când lipsește scanarea curentă.
 - **PENDING:** descărcarea și instalarea unei lansări reale (necesită două lansări), avertismentul de versiune de joc netestată (nu există un joc mai nou).
+
+## Teleportare (1.1.3)
+- **PASS automat:** 54 de teste trec, unul sărit.
+- **PASS pe o copie de salvare reală:** camionul condus și un camion liber mutați cu remorca; remorca rămâne la aceeași distanță; camioanele cu șofer angajat sunt refuzate.
+- **PASS în joc (confirmat de utilizator):** după teleportare camionul apare la service-ul ales.
+- **PENDING:** remorca în joc și alegerea altui camion decât cel condus.
