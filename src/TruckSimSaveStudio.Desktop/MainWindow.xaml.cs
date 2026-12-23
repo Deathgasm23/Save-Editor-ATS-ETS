@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media.Animation;
+using System.Windows.Threading;
 
 namespace TruckSimSaveStudio.Desktop;
 
@@ -24,7 +25,15 @@ public partial class MainWindow : Window
         LanguageBox.SelectedIndex = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ro" ? 1 : 0;
         LanguageBox.SelectionChanged += ChangeLanguage;
         Closing += ConfirmClose;
-        Loaded += async (_, _) => await model.CheckForUpdate(asked: false);
+        // At start and then every half hour, so a release published while the window is open is noticed too.
+        var updates = new DispatcherTimer { Interval = TimeSpan.FromMinutes(30) };
+        updates.Tick += async (_, _) => await model.CheckForUpdate(asked: false);
+        Loaded += async (_, _) =>
+        {
+            updates.Start();
+            await model.CheckForUpdate(asked: false);
+        };
+        Closed += (_, _) => updates.Stop();
         model.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(MainViewModel.Page))

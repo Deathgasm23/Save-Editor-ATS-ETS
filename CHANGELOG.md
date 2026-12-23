@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5
+- A new version is announced by a floating notice with an update button, at start and every half hour.
+- Fixed: the check made at start was silently dropped while a save was loading.
+- The application is responsive right after opening the last save: lists are built only for the page on screen (they used to keep the window busy for about ten seconds).
+
 ## 1.1.4
 - The profile cards on the start screen also show the folder name.
 

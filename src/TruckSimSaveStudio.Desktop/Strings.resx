@@ -284,4 +284,5 @@
   <data name="TeleportNeedsMap" xml:space="preserve"><value>The list of cities comes from the map. Scan it on the Map discovery page.</value></data>
   <data name="ScanBackground" xml:space="preserve"><value>Reading the map of the game in the background (a minute or two). You can keep working.</value></data>
   <data name="ScanDone" xml:space="preserve"><value>The map is ready.</value></data>
+  <data name="Later" xml:space="preserve"><value>Later</value></data>
 </root>

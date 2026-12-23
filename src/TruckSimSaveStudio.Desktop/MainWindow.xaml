@@ -622,10 +622,27 @@
             </Grid>
         </DockPanel>
 
-        <Border Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,48" MaxWidth="460"
-                Style="{StaticResource Toast}">
-            <TextBlock Text="{Binding Toast}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}"
-                       AutomationProperties.LiveSetting="Polite"/>
-        </Border>
+        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,48" MaxWidth="460">
+            <Border Style="{StaticResource Card}" Background="{DynamicResource Elevated}" BorderBrush="{DynamicResource Accent}"
+                    Visibility="{Binding UpdateNotice, Converter={StaticResource HasText}}">
+                <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.45"/></Border.Effect>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="20" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding UpdateNotice}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextPrimary}" AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                        <Button Content="{d:T Later}" Command="{Binding DismissUpdateCommand}" Margin="0,0,8,0"/>
+                        <Button Content="{d:T UpdateNow}" Command="{Binding InstallUpdateCommand}" Style="{StaticResource Primary}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Toast}" Margin="0,8,0,0">
+                <TextBlock Text="{Binding Toast}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}"
+                           AutomationProperties.LiveSetting="Polite"/>
+            </Border>
+        </StackPanel>
     </Grid>
 </Window>

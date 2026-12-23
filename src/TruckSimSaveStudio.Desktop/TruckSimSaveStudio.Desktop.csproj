@@ -14,7 +14,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <Version>1.1.4</Version>
+    <!-- Ships precompiled, so less is compiled at every start. -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <Version>1.1.5</Version>
     <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
 

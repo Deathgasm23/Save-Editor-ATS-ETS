@@ -120,9 +120,17 @@
         </Border>
 
         <Grid>
-            <ListBox ItemsSource="{Binding View}" SelectedItem="{Binding Focused}" Background="Transparent" BorderThickness="0"
+            <ListBox SelectedItem="{Binding Focused}" Background="Transparent" BorderThickness="0"
                      Visibility="{Binding CardsShown, Converter={StaticResource Visible}}" AutomationProperties.Name="{Binding Title}"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" IsSynchronizedWithCurrentItem="False">
+                <!-- Rows only while shown: a hidden page would still build thousands of elements and stall the window. -->
+                <ListBox.Style>
+                    <Style TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
+                        <Style.Triggers>
+                            <Trigger Property="IsVisible" Value="True"><Setter Property="ItemsSource" Value="{Binding View}"/></Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListBox.Style>
                 <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem">
@@ -189,12 +197,19 @@
 
         <Border Style="{StaticResource Card}" Padding="4" Visibility="{Binding TableShown, Converter={StaticResource Visible}}">
             <Grid>
-                <DataGrid x:Name="Grid" ItemsSource="{Binding View}" AutoGenerateColumns="False" CanUserAddRows="False"
+                <DataGrid x:Name="Grid" AutoGenerateColumns="False" CanUserAddRows="False"
                           CanUserDeleteRows="False" IsReadOnly="True" SelectionMode="Extended" HeadersVisibility="Column"
                           GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource BorderLine}"
                           Background="Transparent" BorderThickness="0" MinRowHeight="34"
                           EnableRowVirtualization="True" AutomationProperties.Name="{Binding Title}"
                           IsSynchronizedWithCurrentItem="False">
+                    <DataGrid.Style>
+                        <Style TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
+                            <Style.Triggers>
+                                <Trigger Property="IsVisible" Value="True"><Setter Property="ItemsSource" Value="{Binding View}"/></Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.Style>
                     <DataGrid.CellStyle>
                         <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
                             <Setter Property="VerticalContentAlignment" Value="Center"/>

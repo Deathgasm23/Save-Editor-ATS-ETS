@@ -284,4 +284,5 @@
   <data name="TeleportNeedsMap" xml:space="preserve"><value>Lista de orașe vine din hartă. Scaneaz-o din pagina Descoperirea hărții.</value></data>
   <data name="ScanBackground" xml:space="preserve"><value>Se citește harta jocului în fundal (un minut-două). Poți lucra în continuare.</value></data>
   <data name="ScanDone" xml:space="preserve"><value>Harta este gata.</value></data>
+  <data name="Later" xml:space="preserve"><value>Mai târziu</value></data>
 </root>
