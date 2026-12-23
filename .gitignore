@@ -4,3 +4,14 @@ reference/
 backups/
 .vs/
 dist/
+
+# internal notes, kept locally
+/ARCHITECTURE.md
+/COMPATIBILITY.md
+/FEATURE_PARITY.md
+/IMPLEMENTATION_PLAN.md
+/KNOWN_ISSUES.md
+/REQUIREMENTS.md
+/SAVE_FORMAT.md
+/TEST_REPORT.md
+/UI_REDESIGN.md

@@ -37,4 +37,3 @@ Installed copies offer it the next time they start.
 ## Licenses
 The map scanner (`src/TruckSimSaveStudio.MapScanner`) is a separate program under GPL v2; see `THIRD_PARTY_NOTICES.md`.
 
-Project notes (in Romanian): `FEATURE_PARITY.md`, `COMPATIBILITY.md`, `TEST_REPORT.md`, `KNOWN_ISSUES.md`, `SAVE_FORMAT.md`.
