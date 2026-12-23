@@ -1,20 +1,29 @@
-# Modificări
+# Changelog
 
-## Nelansat
-- Interfață: ecran de început, carduri cu detalii, revizuire înaintea salvării, notificări, grupuri pliabile.
-- 1.1.0: actualizare automată din lansările GitHub (cu verificare SHA-256), installer, rescanare a hărții după o actualizare a jocului, avertisment la o versiune de joc netestată.
-- 1.1.1: actualizarea recunoaște și etichete scrise cu „V” mare.
-- 1.1.2: installer cu fereastră proprie (progres real, română/engleză după limba Windows); Inno Setup rămâne dedesubt pentru instalare, dezinstalare și actualizare.
-- 1.1.2: aspect reîmprospătat al aplicației (bară de titlu în culorile temei, meniu compact, antet cu explicație pe fiecare pagină, indiciu în caseta de căutare, bife în culoarea de accent).
-- 1.1.3: teleportare camion (cu remorca atașată) la service-ul unui oraș; pentru jocul 1.62 poziția și camionul condus sunt citite din înregistrarea corectă a salvării (până acum poziția venea dintr-un câmp vechi).
-- 1.1.3: scanarea hărții nu mai blochează aplicația pe „Se încarcă…”; rulează în fundal și se oprește la închiderea aplicației.
-- 1.1.3: lista de profiluri din bara de sus arată și numele folderului.
-- Script de împachetare portabilă (`package.ps1`), fără .NET instalat pe celălalt calculator.
-- Convoi: un pachet cu traseul și poziția de start.
-- Poziția camionului: păstrare, mutare în altă salvare, copiere și lipire.
-- Trasee GPS: bibliotecă, preluare din salvare, aplicare, import și export.
-- Interfață nouă: bară laterală, panou principal, teme întunecată și deschisă, setări.
-- Descoperirea tuturor drumurilor, reprezentanțelor și agențiilor, cu date citite din jocul instalat.
-- Șoferi: listă, abilități, experiență, mutare în alt garaj.
-- Aplicația redeschide ultima salvare.
-- Corectat: rescrierea listelor mari din salvare nu mai blochează aplicația.
+## 1.1.3
+- Teleport a truck (with its attached trailer) to the service station of a city.
+- Fixed: on game version 1.62 the truck position and the current truck are read from the right record of the save (the position used to come from an outdated field).
+- The map scan no longer keeps the application on "Loading"; it runs in the background and stops when the application closes.
+- The profile list in the top bar also shows the folder name.
+
+## 1.1.2
+- Installer with its own window (real progress, English or Romanian following Windows); Inno Setup stays underneath for install, uninstall and update.
+- Refreshed look: title bar in the theme colors, compact menu, a header explaining each page, a hint in the search box, checkboxes in the accent color.
+
+## 1.1.1
+- The updater also accepts tags written with a capital "V".
+
+## 1.1.0
+- Automatic updates from GitHub releases (verified with SHA-256), installer, map rescan after a game update, warning on an untested game version.
+- Interface: start screen, cards with details, review before saving, notifications, collapsible groups.
+
+## 1.0.0
+- Portable packaging script (`package.ps1`), no .NET needed on the other computer.
+- Convoy: a pack with the route and the starting position.
+- Truck position: keep it, move it to another save, copy and paste.
+- GPS routes: library, take from a save, apply, import and export.
+- New interface: sidebar, dashboard, dark and light themes, settings.
+- Discover all roads, dealers and agencies, using data read from the installed game.
+- Drivers: list, skills, experience, move to another garage.
+- The application reopens the last save.
+- Fixed: rewriting large lists in a save no longer freezes the application.
